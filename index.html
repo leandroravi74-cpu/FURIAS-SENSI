@@ -1,242 +1,312 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FURIAS SENSI</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080808;color:white;
- font-family:Arial;text-align:center
+  margin:0;
+  padding:20px;
+  background:radial-gradient(circle at top,#501010,#090909 60%);
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
 }
-header{
- padding:25px 10px;
- background:linear-gradient(130deg,#400000,#d00000);
- border-bottom:3px solid red
+.container{
+  max-width:550px;
+  margin:auto;
+  background:#151515;
+  border:2px solid #e00000;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 0 25px #c00000;
 }
-h1{font-size:34px;margin:0}
-header p{color:#ffd0d0}
-main{max-width:600px;margin:auto;padding:15px}
-.card{
- background:#181818;padding:18px;
- border:1px solid #a00000;
- border-radius:15px;margin:18px 0
+h1{color:#ff2020;text-shadow:0 0 12px red}
+.fenix{
+  font-size:90px;
+  animation:brilho 1.5s infinite alternate;
+}
+@keyframes brilho{
+  from{filter:drop-shadow(0 0 5px red)}
+  to{filter:drop-shadow(0 0 25px #ff0000)}
 }
 h2{color:#ff3333}
-select,input{
- width:100%;padding:13px;margin:7px 0;
- background:#292929;color:white;
- border:1px solid #b00000;border-radius:9px;
- font-size:16px
+select,input,button{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #ff2222;
+  background:#252525;
+  color:white;
+  font-size:16px;
 }
 button{
- background:#c00000;color:white;
- border:0;padding:13px;border-radius:9px;
- font-weight:bold;cursor:pointer
+  background:#d00000;
+  font-weight:bold;
+  cursor:pointer;
 }
-button:active{background:#700000}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px
+button:hover{background:#ff2222}
+.resultado{
+  display:none;
+  background:#240909;
+  border:1px solid red;
+  border-radius:12px;
+  padding:15px;
+  margin-top:15px;
+  text-align:left;
 }
-.player{
- background:#242424;padding:10px;
- border:1px solid #850000;border-radius:12px
+.valor{
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #642020;
+  padding:10px 2px;
 }
-.player img{
- width:100%;height:125px;
- object-fit:cover;border-radius:9px;
- background:#400000
-}
-.player h3{color:#ff4040;font-size:15px}
-.player button{width:100%}
-.selected{border:2px solid #ff2929}
-.result{
- display:none;background:#242424;
- border-radius:12px;padding:15px;margin-top:15px;
- text-align:left
-}
-.result p{border-bottom:1px solid #444;padding:7px}
-small{color:#aaa}
+small{color:#bbb}
 </style>
 </head>
 <body>
+<div class="container">
 
-<header>
-<h1>🔥 FURIAS SENSI</h1>
-<p>SEU ESTILO. SUA SENSIBILIDADE.</p>
-</header>
+<h1>😈 FURIAS SENSI</h1>
+<div class="fenix">🐦‍🔥</div>
+<p>GERADOR DE SENSIBILIDADE FREE FIRE</p>
 
-<main>
-
-<div class="card">
-<h2>📱 ESCOLHA SEU CELULAR</h2>
-
-<label>Marca:</label>
-<select id="marca" onchange="modelos()">
-<option value="">Escolha a marca</option>
-<option>Samsung</option>
-<option>Motorola</option>
-<option>Xiaomi</option>
-<option>Apple</option>
-<option>Realme</option>
-<option>Infinix</option>
-<option>Outro</option>
+<h2>📱 SEU CELULAR</h2>
+<select id="marca" onchange="carregarModelos()">
+<option value="">Selecione a marca</option>
 </select>
-
-<label>Modelo:</label>
 <select id="modelo">
-<option value="">Escolha primeiro a marca</option>
+<option value="">Selecione o modelo</option>
 </select>
-<input id="outro" placeholder="Digite o modelo se não encontrar" hidden>
 
+<h2>🔥 TIPO DE SENSI</h2>
+<select id="tipo">
+<option value="baixa">SENSI BAIXA</option>
+<option value="media" selected>SENSI MÉDIA</option>
+<option value="alta">SENSI ALTA</option>
+</select>
+
+<button onclick="gerarSensi()">🔥 GERAR MINHA SENSI</button>
+
+<div class="resultado" id="resultado">
+<h2>🐦‍🔥 SUA SENSI</h2>
+<div id="valores"></div>
+<p><small>Valores variados de 0 até 200. Ajuste no jogo conforme sua preferência.</small></p>
+<button onclick="copiarSensi()">📋 COPIAR SENSI</button>
 </div>
 
-<div class="card">
-<h2>🏆 ESCOLHA O JOGADOR</h2>
-<p>De quem você quer a sensibilidade?</p>
-<div class="grid" id="jogadores"></div>
-<p id="escolhido">Nenhum jogador selecionado.</p>
+<hr style="border-color:#661111;margin:25px 0">
+
+<h2>🏆 JOGADORES FAMOSOS</h2>
+<input id="busca" placeholder="Pesquisar jogador..." oninput="filtrarJogadores()">
+<select id="jogador">
+<option value="">Selecione um jogador</option>
+</select>
+<button onclick="usarJogador()">SELECIONAR JOGADOR</button>
+<p id="mensagem"></p>
+
 </div>
-
-<div class="card">
-<h2>🔥 GERAR SENSIBILIDADE</h2>
-<button style="width:100%" onclick="gerar()">GERAR MINHA SENSI</button>
-<div class="result" id="resultado"></div>
-</div>
-
-<footer>
-<small>FURIAS SENSI © 2026</small>
-</footer>
-
-</main>
 
 <script>
-const jogadores=[
- {nome:"NOBRU", foto:""},
- {nome:"CEROL", foto:""},
- {nome:"BAK", foto:""},
- {nome:"TWO9", foto:""},
- {nome:"MITO", foto:""},
- {nome:"MARECHAL", foto:""},
- {nome:"PHZIN7", foto:""},
- {nome:"TURZIN", foto:""},
- {nome:"LDZIN", foto:""},
- {nome:"BLACK", foto:""},
- {nome:"CHATACO", foto:""},
- {nome:"DEUSA", foto:""},
- {nome:"MANOMAX", foto:""}
-];
-
-let jogadorSelecionado="";
-
-const lista=document.getElementById("jogadores");
-
-jogadores.forEach(item=>{
- const card=document.createElement("div");
- card.className="player";
-
- const img=document.createElement("img");
- img.alt="Foto de "+item.nome;
- img.src=item.foto !== "" ? item.foto : "https://ui-avatars.com/api/?name="+encodeURIComponent(item.nome)+"&background=550000&color=ffffff&size=300";
-
- const titulo=document.createElement("h3");
- titulo.textContent=item.nome;
-
- const botao=document.createElement("button");
- botao.textContent="ESCOLHER";
- botao.onclick=()=>{
-  jogadorSelecionado=item.nome;
-  document.querySelectorAll(".player")
-   .forEach(p=>p.classList.remove("selected"));
-  card.classList.add("selected");
-  document.getElementById("escolhido").textContent=
-   "Jogador escolhido: "+item.nome;
- };
-
- card.append(img,titulo,botao);
- lista.appendChild(card);
-});
-
-const banco={
- Samsung:["Galaxy A05","Galaxy A15","Galaxy A25","Galaxy A35","Galaxy A55","Galaxy S24","Galaxy S25"],
- Motorola:["Moto G04","Moto G24","Moto G54","Moto G84","Edge 40","Edge 50"],
- Xiaomi:["Redmi 12","Redmi 13C","Redmi Note 13","Redmi Note 14","Poco X6","Poco X7"],
- Apple:["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16"],
- Realme:["C55","C67","12 Pro","GT Neo"],
- Infinix:["Hot 40","Hot 50","Note 30","Note 40"],
- Outro:["Outro modelo"]
+const celulares = {
+"Samsung": [
+"Galaxy A05","Galaxy A05s","Galaxy A06","Galaxy A14","Galaxy A15",
+"Galaxy A16","Galaxy A24","Galaxy A25","Galaxy A26","Galaxy A34",
+"Galaxy A35","Galaxy A36","Galaxy A54","Galaxy A55","Galaxy A56",
+"Galaxy S21","Galaxy S22","Galaxy S23","Galaxy S24","Galaxy S25",
+"Galaxy S21 FE","Galaxy S23 FE","Galaxy M14","Galaxy M15",
+"Galaxy M34","Galaxy M35","Galaxy M54","Galaxy M55"
+],
+"Motorola": [
+"Moto E13","Moto E14","Moto E22","Moto E32","Moto G04","Moto G05",
+"Moto G14","Moto G24","Moto G34","Moto G35","Moto G54","Moto G55",
+"Moto G64","Moto G73","Moto G84","Moto G85","Edge 30","Edge 40",
+"Edge 50","Edge 50 Pro","Edge 60","Edge 60 Pro"
+],
+"Xiaomi": [
+"Redmi 9","Redmi 10","Redmi 12","Redmi 13","Redmi 14C",
+"Redmi Note 10","Redmi Note 11","Redmi Note 12","Redmi Note 13",
+"Redmi Note 14","Xiaomi 12","Xiaomi 13","Xiaomi 14","Xiaomi 15",
+"Xiaomi 14T","Xiaomi 15T"
+],
+"POCO": [
+"POCO C40","POCO C65","POCO C75","POCO M5","POCO M6",
+"POCO M6 Pro","POCO X3","POCO X4 Pro","POCO X5","POCO X6",
+"POCO X6 Pro","POCO X7","POCO F4","POCO F5","POCO F6","POCO F7"
+],
+"Apple": [
+"iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15",
+"iPhone 16","iPhone 17","iPhone 11 Pro","iPhone 12 Pro",
+"iPhone 13 Pro","iPhone 14 Pro","iPhone 15 Pro","iPhone 16 Pro",
+"iPhone 17 Pro","iPhone SE"
+],
+"Realme": [
+"Realme C30","Realme C33","Realme C35","Realme C51","Realme C53",
+"Realme C55","Realme C61","Realme C63","Realme C65","Realme 9",
+"Realme 10","Realme 11","Realme 12","Realme 13","Realme GT Neo 3",
+"Realme GT 6"
+],
+"Infinix": [
+"Hot 10","Hot 11","Hot 12","Hot 20","Hot 30","Hot 40","Hot 50",
+"Hot 50 Pro","Note 10","Note 12","Note 30","Note 40","Note 50",
+"GT 10 Pro","GT 20 Pro"
+],
+"Tecno": [
+"Spark 8","Spark 10","Spark 20","Spark 20 Pro","Spark 30",
+"Spark 30 Pro","Pova 4","Pova 5","Pova 6","Pova 6 Pro",
+"Camon 19","Camon 20","Camon 30","Camon 40"
+],
+"ASUS": [
+"ROG Phone 5","ROG Phone 6","ROG Phone 7","ROG Phone 8",
+"ROG Phone 9","Zenfone 9","Zenfone 10","Zenfone 11"
+],
+"OnePlus": [
+"OnePlus 9","OnePlus 10","OnePlus 11","OnePlus 12","OnePlus 13",
+"Nord N10","Nord N20","Nord N30","Nord 3","Nord 4"
+],
+"OPPO": [
+"OPPO A16","OPPO A17","OPPO A18","OPPO A38","OPPO A58",
+"OPPO A60","OPPO A78","OPPO A98","Reno 8","Reno 10",
+"Reno 11","Reno 12","Reno 13","Find X5","Find X8"
+],
+"Vivo": [
+"Vivo Y16","Vivo Y17","Vivo Y20","Vivo Y21","Vivo Y22",
+"Vivo Y27","Vivo Y28","Vivo Y36","Vivo Y53","Vivo V25",
+"Vivo V27","Vivo V29","Vivo V30","Vivo V40","Vivo X100"
+],
+"Google Pixel": [
+"Pixel 6","Pixel 6a","Pixel 7","Pixel 7a","Pixel 8",
+"Pixel 8a","Pixel 9","Pixel 9a","Pixel 9 Pro","Pixel 10"
+],
+"Huawei": [
+"P30","P40","P50","P60","Pura 70","Nova 9","Nova 10",
+"Nova 11","Nova 12","Nova 13"
+],
+"Honor": [
+"Honor X6","Honor X7","Honor X8","Honor X9","Honor 90",
+"Honor 200","Honor Magic 5","Honor Magic 6","Honor Magic 7"
+],
+"Sony": [
+"Xperia 1 III","Xperia 1 IV","Xperia 1 V","Xperia 1 VI",
+"Xperia 5 III","Xperia 5 IV","Xperia 10 V","Xperia 10 VI"
+]
 };
 
-function modelos(){
- const marca=document.getElementById("marca").value;
- const campo=document.getElementById("modelo");
- campo.innerHTML='<option value="">Escolha o modelo</option>';
- banco[marca]?.forEach(nome=>{
+const marca = document.getElementById("marca");
+Object.keys(celulares).forEach(nome=>{
   let op=document.createElement("option");
   op.value=nome;
   op.textContent=nome;
-  campo.appendChild(op);
- });
- let op=document.createElement("option");
- op.value="Outro";
- op.textContent="Outro modelo";
- campo.appendChild(op);
- document.getElementById("outro").hidden=false;
+  marca.appendChild(op);
+});
+
+function carregarModelos(){
+  const modelo=document.getElementById("modelo");
+  modelo.innerHTML='<option value="">Selecione o modelo</option>';
+  (celulares[marca.value]||[]).forEach(nome=>{
+    let op=document.createElement("option");
+    op.value=nome;
+    op.textContent=nome;
+    modelo.appendChild(op);
+  });
 }
 
-function gerar(){
- const marca=document.getElementById("marca").value;
- let modelo=document.getElementById("modelo").value;
- const outro=document.getElementById("outro").value;
+const jogadores=[
+"Nobru","Cerol","Bak","Two9","El Gato","Thurzin","Buxexa",
+"Level Up","Pires","Japa","Bruno7","GS","Mito","Fixa","Racha",
+"Freitas","Modesto","Cauan","Kroonos","Yago","Syaz","R7",
+"Jefão","Mts","Trem","Phzin7","Turzin","Ldzin","Black",
+"Chataco","Deusa","Manomax"
+];
 
- if(modelo==="Outro"||!modelo) modelo=outro;
+const jogador=document.getElementById("jogador");
 
- if(!marca||!modelo||!jogadorSelecionado){
-  alert("Escolha a marca, o modelo e um jogador!");
-  return;
- }
+function carregarJogadores(lista){
+  jogador.innerHTML='<option value="">Selecione um jogador</option>';
+  lista.forEach(nome=>{
+    let op=document.createElement("option");
+    op.value=nome;
+    op.textContent=nome;
+    jogador.appendChild(op);
+  });
+}
+carregarJogadores(jogadores);
 
- const base={
-  geral:180,
-  vermelho:175,
-  mira2x:165,
-  mira4x:150,
-  awm:90,
-  olhadinha:120
- };
-
- const resultado=document.getElementById("resultado");
- resultado.style.display="block";
- resultado.innerHTML=`
- <h2>🔥 FURIAS SENSI</h2>
- <p>Jogador: ${jogadorSelecionado}</p>
- <p>Celular: ${marca} ${modelo}</p>
- <p>Geral: ${base.geral}</p>
- <p>Ponto vermelho: ${base.vermelho}</p>
- <p>Mira 2x: ${base.mira2x}</p>
- <p>Mira 4x: ${base.mira4x}</p>
- <p>Mira AWM: ${base.awm}</p>
- <p>Olhadinha: ${base.olhadinha}</p>
- <small>Valores iniciais sugeridos, não são configurações oficiais dos jogadores.</small>
- <button style="width:100%" onclick="copiar()">COPIAR SENSI</button>
- `;
+function filtrarJogadores(){
+  const busca=document.getElementById("busca").value.toLowerCase();
+  carregarJogadores(jogadores.filter(nome=>
+    nome.toLowerCase().includes(busca)
+  ));
 }
 
-function copiar(){
- const texto=document.getElementById("resultado").innerText;
- if(navigator.clipboard){
-  navigator.clipboard.writeText(texto)
-   .then(()=>alert("Sensi copiada! 🔥"))
-   .catch(()=>alert("Não foi possível copiar."));
- }else{
-  alert("Seu navegador não permite copiar automaticamente.");
- }
+function usarJogador(){
+  if(!jogador.value){
+    document.getElementById("mensagem").textContent="Selecione um jogador!";
+    return;
+  }
+  document.getElementById("mensagem").textContent=
+    "Jogador selecionado: "+jogador.value+" 🔥";
+}
+
+function aleatorio(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+const faixas={
+baixa:[
+[80,125],[70,115],[60,105],[50,95],[20,70],[40,90]
+],
+media:[
+[110,155],[100,150],[90,140],[80,130],[40,90],[70,120]
+],
+alta:[
+[150,200],[140,200],[125,190],[110,180],[60,130],[100,170]
+]
+};
+
+const nomes=[
+"Geral",
+"Ponto vermelho",
+"Mira 2x",
+"Mira 4x",
+"Mira AWM",
+"Olhadinha"
+];
+
+function gerarSensi(){
+  const tipo=document.getElementById("tipo").value;
+  const faixa=faixas[tipo];
+  let html="";
+  faixa.forEach((intervalo,i)=>{
+    const valor=Math.min(200,aleatorio(intervalo[0],intervalo[1]));
+    html+=`<div class="valor">
+      <span>${nomes[i]}</span>
+      <strong>${valor}</strong>
+    </div>`;
+  });
+  document.getElementById("valores").innerHTML=html;
+  document.getElementById("resultado").style.display="block";
+}
+
+function copiarSensi(){
+  const texto=nomes.map((nome,i)=>{
+    const valor=document.querySelectorAll(".valor strong")[i].textContent;
+    return nome+": "+valor;
+  }).join("\n");
+  if(navigator.clipboard){
+    navigator.clipboard.writeText("FURIAS SENSI\n"+texto)
+    .then(()=>alert("Sensi copiada!"));
+  }else{
+    alert("Seu navegador não permite copiar automaticamente.");
+  }
 }
 </script>
-
 </body>
 </html>
+
 
 
