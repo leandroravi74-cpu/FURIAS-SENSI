@@ -1,301 +1,242 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FURIAS SENSI</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#080808;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
- overflow-x:hidden;
+ margin:0;background:#080808;color:white;
+ font-family:Arial;text-align:center
 }
 header{
- padding:28px 12px;
- background:linear-gradient(135deg,#160000,#9b0000,#160000);
- border-bottom:3px solid #ff2929;
+ padding:25px 10px;
+ background:linear-gradient(130deg,#400000,#d00000);
+ border-bottom:3px solid red
 }
-h1{
- font-size:38px;
- color:#ff2929;
- text-shadow:0 0 12px red;
- animation:fogo 1.3s infinite alternate;
-}
-@keyframes fogo{
- from{text-shadow:0 0 5px red}
- to{text-shadow:0 0 25px #ff6500,0 0 40px red}
-}
-.container{
- max-width:470px;
- margin:20px auto;
- padding:20px;
- background:#151515;
+h1{font-size:34px;margin:0}
+header p{color:#ffd0d0}
+main{max-width:600px;margin:auto;padding:15px}
+.card{
+ background:#181818;padding:18px;
  border:1px solid #a00000;
- border-radius:16px;
- box-shadow:0 0 22px #550000;
+ border-radius:15px;margin:18px 0
 }
-label{
- display:block;
- text-align:left;
- margin:18px 0 8px;
- color:#ff5555;
- font-weight:bold;
-}
-input,select{
- width:100%;
- padding:13px;
- background:#252525;
- color:white;
- border:1px solid #bb1717;
- border-radius:9px;
- font-size:15px;
+h2{color:#ff3333}
+select,input{
+ width:100%;padding:13px;margin:7px 0;
+ background:#292929;color:white;
+ border:1px solid #b00000;border-radius:9px;
+ font-size:16px
 }
 button{
- width:100%;
- padding:15px;
- margin-top:20px;
- background:linear-gradient(90deg,#800000,#ff2929);
- border:1px solid #ff5555;
- border-radius:10px;
- color:white;
- font-weight:bold;
- font-size:17px;
- cursor:pointer;
+ background:#c00000;color:white;
+ border:0;padding:13px;border-radius:9px;
+ font-weight:bold;cursor:pointer
 }
-button:active{transform:scale(.97)}
-.avatar{
- font-size:65px;
- margin:15px;
- animation:flutuar 2s infinite ease-in-out;
+button:active{background:#700000}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
 }
-@keyframes flutuar{
- 50%{transform:translateY(-8px)}
+.player{
+ background:#242424;padding:10px;
+ border:1px solid #850000;border-radius:12px
 }
+.player img{
+ width:100%;height:125px;
+ object-fit:cover;border-radius:9px;
+ background:#400000
+}
+.player h3{color:#ff4040;font-size:15px}
+.player button{width:100%}
+.selected{border:2px solid #ff2929}
 .result{
- display:none;
- margin-top:22px;
- padding:15px;
- background:#260808;
- border:1px solid red;
- border-radius:12px;
- animation:entrada .7s;
+ display:none;background:#242424;
+ border-radius:12px;padding:15px;margin-top:15px;
+ text-align:left
 }
-@keyframes entrada{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
-.stat{
- display:flex;
- justify-content:space-between;
- padding:12px;
- border-bottom:1px solid #542020;
-}
-.stat strong{color:#ff3939}
-footer{
- padding:20px;
- color:#888;
- font-size:12px;
-}
+.result p{border-bottom:1px solid #444;padding:7px}
+small{color:#aaa}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>🔥 FURIAS SENSI 🔥</h1>
-<p>GERADOR DE SENSIBILIDADE FREE FIRE</p>
-<p>⚡ SUA SENSI • SEU ESTILO • SUA PRECISÃO ⚡</p>
+<h1>🔥 FURIAS SENSI</h1>
+<p>SEU ESTILO. SUA SENSIBILIDADE.</p>
 </header>
 
-<div class="container">
+<main>
 
-<h2>🎯 CONFIGURE SUA SENSI</h2>
+<div class="card">
+<h2>📱 ESCOLHA SEU CELULAR</h2>
 
-<label>📱 Qual a marca e o modelo do seu celular?</label>
-<input id="modelo" placeholder="Ex: Samsung Galaxy A14">
-
-<label>🎯 Qual sensibilidade você deseja?</label>
-<select id="nivel">
-<option value="baixa">🔵 Baixa</option>
-<option value="media">🟡 Média</option>
-<option value="alta" selected>🔴 Alta</option>
+<label>Marca:</label>
+<select id="marca" onchange="modelos()">
+<option value="">Escolha a marca</option>
+<option>Samsung</option>
+<option>Motorola</option>
+<option>Xiaomi</option>
+<option>Apple</option>
+<option>Realme</option>
+<option>Infinix</option>
+<option>Outro</option>
 </select>
 
-<label>🔥 Qual seu estilo de jogo?</label>
-<select id="estilo">
-<option value="agressivo">🔥 Agressivo / Rush</option>
-<option value="precisao">🎯 Precisão</option>
-<option value="equilibrado">⚡ Equilibrado</option>
+<label>Modelo:</label>
+<select id="modelo">
+<option value="">Escolha primeiro a marca</option>
 </select>
+<input id="outro" placeholder="Digite o modelo se não encontrar" hidden>
 
-<label>👑 De qual famoso você quer o estilo de sensi?</label>
-<select id="famoso" onchange="mostrarPerfil()">
-<option value="personalizado">🔥 Minha própria sensi</option>
-<option value="nobru">👑 Nobru</option>
-<option value="cerol">🎯 Cerol</option>
-<option value="two9">🔥 Two9</option>
-<option value="bak">⚡ Bak</option>
-<option value="buxexa">💎 Buxexa</option>
-<option value="freitas">🎮 Freitas</option>
-<option value="level">🚀 Level</option>
-<option value="general">👑 General</option>
-<option value="raone">🔥 Raone</option>
-<option value="thurzin">⚡ Thurzin</option>
-<option value="mobile">🎯 Estilo Mobile</option>
-</select>
-
-<div class="avatar" id="avatar">🔥</div>
-<p id="perfil">Perfil personalizado</p>
-
-<button onclick="gerar()">🔥 GERAR MINHA SENSI</button>
-
-<div class="result" id="resultado">
-<h2>🔥 FURIAS SENSI GERADA!</h2>
-<p id="celularEscolhido"></p>
-<p id="perfilEscolhido"></p>
-
-<div id="valores"></div>
-
-<button onclick="copiar()">📋 COPIAR MINHA SENSI</button>
-<button onclick="gerarNovamente()">🔄 GERAR OUTRA SENSI</button>
 </div>
 
+<div class="card">
+<h2>🏆 ESCOLHA O JOGADOR</h2>
+<p>De quem você quer a sensibilidade?</p>
+<div class="grid" id="jogadores"></div>
+<p id="escolhido">Nenhum jogador selecionado.</p>
+</div>
+
+<div class="card">
+<h2>🔥 GERAR SENSIBILIDADE</h2>
+<button style="width:100%" onclick="gerar()">GERAR MINHA SENSI</button>
+<div class="result" id="resultado"></div>
 </div>
 
 <footer>
-FURIAS SENSI © 2026<br>
-Projeto independente para Free Fire.<br>
-Perfis inspirados em estilos de jogadores.
+<small>FURIAS SENSI © 2026</small>
 </footer>
 
+</main>
+
 <script>
+const jogadores=[
+ {nome:"NOBRU", foto:""},
+ {nome:"CEROL", foto:""},
+ {nome:"BAK", foto:""},
+ {nome:"TWO9", foto:""},
+ {nome:"MITO", foto:""},
+ {nome:"MARECHAL", foto:""},
+ {nome:"PHZIN7", foto:""},
+ {nome:"TURZIN", foto:""},
+ {nome:"LDZIN", foto:""},
+ {nome:"BLACK", foto:""},
+ {nome:"CHATACO", foto:""},
+ {nome:"DEUSA", foto:""},
+ {nome:"MANOMAX", foto:""}
+];
 
-let configuracao={};
+let jogadorSelecionado="";
 
-const perfis={
-personalizado:["🔥","Perfil personalizado"],
-nobru:["👑","Estilo inspirado em Nobru"],
-cerol:["🎯","Estilo inspirado em Cerol"],
-two9:["🔥","Estilo inspirado em Two9"],
-bak:["⚡","Estilo inspirado em Bak"],
-buxexa:["💎","Estilo inspirado em Buxexa"],
-freitas:["🎮","Estilo inspirado em Freitas"],
-level:["🚀","Estilo inspirado em Level"],
-general:["👑","Estilo inspirado em General"],
-raone:["🔥","Estilo inspirado em Raone"],
-thurzin:["⚡","Estilo inspirado em Thurzin"],
-mobile:["🎯","Estilo Mobile"]
+const lista=document.getElementById("jogadores");
+
+jogadores.forEach(item=>{
+ const card=document.createElement("div");
+ card.className="player";
+
+ const img=document.createElement("img");
+ img.alt="Foto de "+item.nome;
+ img.src=item.foto !== "" ? item.foto : "https://ui-avatars.com/api/?name="+encodeURIComponent(item.nome)+"&background=550000&color=ffffff&size=300";
+
+ const titulo=document.createElement("h3");
+ titulo.textContent=item.nome;
+
+ const botao=document.createElement("button");
+ botao.textContent="ESCOLHER";
+ botao.onclick=()=>{
+  jogadorSelecionado=item.nome;
+  document.querySelectorAll(".player")
+   .forEach(p=>p.classList.remove("selected"));
+  card.classList.add("selected");
+  document.getElementById("escolhido").textContent=
+   "Jogador escolhido: "+item.nome;
+ };
+
+ card.append(img,titulo,botao);
+ lista.appendChild(card);
+});
+
+const banco={
+ Samsung:["Galaxy A05","Galaxy A15","Galaxy A25","Galaxy A35","Galaxy A55","Galaxy S24","Galaxy S25"],
+ Motorola:["Moto G04","Moto G24","Moto G54","Moto G84","Edge 40","Edge 50"],
+ Xiaomi:["Redmi 12","Redmi 13C","Redmi Note 13","Redmi Note 14","Poco X6","Poco X7"],
+ Apple:["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16"],
+ Realme:["C55","C67","12 Pro","GT Neo"],
+ Infinix:["Hot 40","Hot 50","Note 30","Note 40"],
+ Outro:["Outro modelo"]
 };
 
-function mostrarPerfil(){
- const nome=document.getElementById("famoso").value;
- document.getElementById("avatar").textContent=perfis[nome][0];
- document.getElementById("perfil").textContent=perfis[nome][1];
+function modelos(){
+ const marca=document.getElementById("marca").value;
+ const campo=document.getElementById("modelo");
+ campo.innerHTML='<option value="">Escolha o modelo</option>';
+ banco[marca]?.forEach(nome=>{
+  let op=document.createElement("option");
+  op.value=nome;
+  op.textContent=nome;
+  campo.appendChild(op);
+ });
+ let op=document.createElement("option");
+ op.value="Outro";
+ op.textContent="Outro modelo";
+ campo.appendChild(op);
+ document.getElementById("outro").hidden=false;
 }
 
 function gerar(){
+ const marca=document.getElementById("marca").value;
+ let modelo=document.getElementById("modelo").value;
+ const outro=document.getElementById("outro").value;
 
- const modelo=document.getElementById("modelo").value.trim();
+ if(modelo==="Outro"||!modelo) modelo=outro;
 
- if(!modelo){
- alert("Digite a marca e o modelo do celular!");
- return;
+ if(!marca||!modelo||!jogadorSelecionado){
+  alert("Escolha a marca, o modelo e um jogador!");
+  return;
  }
 
- const nivel=document.getElementById("nivel").value;
- const estilo=document.getElementById("estilo").value;
- const famoso=document.getElementById("famoso").value;
-
- let base={baixa:90,media:145,alta:190}[nivel];
-
- const ajusteEstilo={
- agressivo:5,
- precisao:-12,
- equilibrado:0
+ const base={
+  geral:180,
+  vermelho:175,
+  mira2x:165,
+  mira4x:150,
+  awm:90,
+  olhadinha:120
  };
 
- const ajustePerfil={
- personalizado:0,
- nobru:2,
- cerol:4,
- two9:6,
- bak:-3,
- buxexa:3,
- freitas:0,
- level:5,
- general:-4,
- raone:4,
- thurzin:6,
- mobile:2
- };
-
- base+=ajusteEstilo[estilo]+ajustePerfil[famoso];
-
- const limitar=n=>Math.max(0,Math.min(200,n));
-
- configuracao={
- "Geral":limitar(base),
- "Ponto Vermelho":limitar(base-5),
- "Mira 2x":limitar(base-15),
- "Mira 4x":limitar(base-25),
- "Mira AWM":limitar(base-65),
- "Olhadinha":limitar(base-10)
- };
-
- let html="";
-
- for(let nome in configuracao){
- html+=`
- <div class="stat">
- <span>${nome}</span>
- <strong>${configuracao[nome]}</strong>
- </div>`;
- }
-
- document.getElementById("valores").innerHTML=html;
- document.getElementById("celularEscolhido").textContent=
- "📱 Celular: "+modelo;
-
- document.getElementById("perfilEscolhido").textContent=
- perfis[famoso][1];
-
- document.getElementById("resultado").style.display="block";
-
- document.getElementById("resultado").scrollIntoView({
- behavior:"smooth"
- });
+ const resultado=document.getElementById("resultado");
+ resultado.style.display="block";
+ resultado.innerHTML=`
+ <h2>🔥 FURIAS SENSI</h2>
+ <p>Jogador: ${jogadorSelecionado}</p>
+ <p>Celular: ${marca} ${modelo}</p>
+ <p>Geral: ${base.geral}</p>
+ <p>Ponto vermelho: ${base.vermelho}</p>
+ <p>Mira 2x: ${base.mira2x}</p>
+ <p>Mira 4x: ${base.mira4x}</p>
+ <p>Mira AWM: ${base.awm}</p>
+ <p>Olhadinha: ${base.olhadinha}</p>
+ <small>Valores iniciais sugeridos, não são configurações oficiais dos jogadores.</small>
+ <button style="width:100%" onclick="copiar()">COPIAR SENSI</button>
+ `;
 }
 
 function copiar(){
-
- const texto="FURIAS SENSI 🔥\n"+
- "Celular: "+document.getElementById("modelo").value+"\n"+
- Object.entries(configuracao)
- .map(([nome,valor])=>nome+": "+valor)
- .join("\n");
-
- if(navigator.clipboard && window.isSecureContext){
- navigator.clipboard.writeText(texto)
- .then(()=>alert("FURIAS SENSI copiada! 🔥"))
- .catch(()=>alert(texto));
+ const texto=document.getElementById("resultado").innerText;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(texto)
+   .then(()=>alert("Sensi copiada! 🔥"))
+   .catch(()=>alert("Não foi possível copiar."));
  }else{
- alert(texto);
+  alert("Seu navegador não permite copiar automaticamente.");
  }
 }
-
-function gerarNovamente(){
- document.getElementById("resultado").style.display="none";
- gerar();
-}
-
 </script>
 
 </body>
 </html>
+
 
