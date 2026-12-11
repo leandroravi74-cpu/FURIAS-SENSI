@@ -78,13 +78,15 @@ button:active{transform:scale(.97)}
 
 .rodape{margin-top:20px;color:#ccc;font-weight:bold}
 .erro{color:red;font-weight:bold;margin-top:12px}
-#gerador{display:none}
+#gerador{display:none !important}
+#login{display:block !important}
 .aviso{color:#bbb;font-size:12px;margin-top:15px}
 .info{color:#aaa;font-size:13px;margin-top:12px}
-<style> 
+</style>
 <link rel="icon" type="image/jpeg" href="./b7e48a677563ce7c476bced9e9db8c6c.jpg">
 <link rel="shortcut icon" href="./b7e48a677563ce7c476bced9e9db8c6c.jpg">
 </head>
+
 <body>
 
 <div class="login" id="login">
@@ -172,49 +174,50 @@ button:active{transform:scale(.97)}
 </div>
 
 <script>
-const SENHA_CORRETA="LR007";
+const SENHA_CORRETA = "LR007";
 
-function entrar(){
- const senha=document.getElementById("senha").value;
+document.addEventListener("DOMContentLoaded", function(){
 
- if(senha===SENHA_CORRETA){
-  document.getElementById("login").style.display="none";
-  document.getElementById("gerador").style.display="block";
- }else{
-  document.getElementById("erro").innerText="❌ SENHA INCORRETA!";
- }
-}
+ const login = document.getElementById("login");
+ const gerador = document.getElementById("gerador");
+ const campoSenha = document.getElementById("senha");
+ const erro = document.getElementById("erro");
 
-document.getElementById("senha").addEventListener("keydown",e=>{
- if(e.key==="Enter")entrar();
+ login.style.display = "block";
+ gerador.style.display = "none";
+
+ window.entrar = function(){
+
+  if(campoSenha.value === SENHA_CORRETA){
+   login.style.display = "none";
+   gerador.style.display = "block";
+   erro.innerText = "";
+  }else{
+   erro.innerText = "❌ SENHA INCORRETA!";
+   campoSenha.value = "";
+   campoSenha.focus();
+  }
+ };
+
+ campoSenha.addEventListener("keydown",function(e){
+  if(e.key === "Enter"){
+   window.entrar();
+  }
+ });
+
 });
 
 const nomes=[
- "Geral",
- "Ponto vermelho",
- "Mira 2x",
- "Mira 4x",
- "Mira AWM",
- "Olhadinha"
+ "Geral","Ponto vermelho","Mira 2x",
+ "Mira 4x","Mira AWM","Olhadinha"
 ];
 
-// Faixas revisadas para cada tipo.
 const faixas={
- baixa:[
-  [90,120],[80,115],[70,105],
-  [55,95],[25,55],[65,105]
- ],
- media:[
-  [145,170],[135,165],[120,160],
-  [105,150],[35,75],[115,160]
- ],
- alta:[
-  [180,200],[175,200],[165,195],
-  [150,190],[50,100],[165,200]
- ]
+ baixa:[[90,120],[80,115],[70,105],[55,95],[25,55],[65,105]],
+ media:[[145,170],[135,165],[120,160],[105,150],[35,75],[115,160]],
+ alta:[[180,200],[175,200],[165,195],[150,190],[50,100],[165,200]]
 };
 
-// Estilos de referência fictícios.
 const jogadores={
  "Nobru":[195,190,180,165,75,185],
  "Cerol":[190,185,175,160,70,180],
@@ -243,46 +246,18 @@ function limitar(v){
  return Math.max(0,Math.min(200,Math.round(v)));
 }
 
-// Pequeno ajuste baseado no modelo informado.
 function ajusteDoCelular(marca,modelo){
-
  const nome=(marca+" "+modelo).toLowerCase();
-
  let ajuste=0;
 
- // Modelos com nomes que indicam linhas mais avançadas.
- if(
-  /ultra|pro|max|plus|edge|gaming|gt|rog|fold/i.test(nome)
- ){
-  ajuste=3;
- }
+ if(/ultra|pro|max|plus|edge|gaming|gt|rog|fold/i.test(nome)) ajuste=3;
+ if(/core|lite|go|play|a0[1-5]|redmi 1[0-3]a/i.test(nome)) ajuste=-3;
 
- // Linhas de entrada ou modelos básicos.
- if(
-  /core|lite|go|play|a0[1-5]|redmi 1[0-3]a/i.test(nome)
- ){
-  ajuste=-3;
- }
-
- // Ajuste leve por marca, sem presumir desempenho real.
  const ajustesMarca={
-  "Samsung":0,
-  "Motorola":1,
-  "Xiaomi":2,
-  "Redmi":1,
-  "POCO":3,
-  "iPhone":2,
-  "Realme":1,
-  "Infinix":1,
-  "Tecno":0,
-  "ASUS":3,
-  "OPPO":1,
-  "Vivo":1,
-  "Huawei":0,
-  "Honor":1,
-  "Google Pixel":2,
-  "Nokia":0,
-  "OnePlus":2
+ Samsung:0,Motorola:1,Xiaomi:2,Redmi:1,POCO:3,
+ iPhone:2,Realme:1,Infinix:1,Tecno:0,ASUS:3,
+ OPPO:1,Vivo:1,Huawei:0,Honor:1,
+ "Google Pixel":2,Nokia:0,OnePlus:2
  };
 
  return ajuste+(ajustesMarca[marca]||0);
@@ -301,58 +276,26 @@ function gerar(){
  }
 
  const ajuste=ajusteDoCelular(marca,modelo);
-
  let valores=[];
 
  if(jogador==="Minha própria sensi"){
-
   valores=faixas[tipo].map((f,i)=>{
-   let ajusteIndividual=ajuste;
-
-   if(i===4){
-    ajusteIndividual=Math.round(ajuste/2);
-   }
-
-   return limitar(
-    aleatorio(f[0],f[1])+ajusteIndividual
-   );
+   let a=i===4?Math.round(ajuste/2):ajuste;
+   return limitar(aleatorio(f[0],f[1])+a);
   });
-
  }else{
-
   const base=jogadores[jogador];
-
-  const ajusteTipo={
-   baixa:-35,
-   media:-18,
-   alta:0
-  }[tipo];
+  const ajusteTipo={baixa:-35,media:-18,alta:0}[tipo];
 
   valores=base.map((v,i)=>{
-   const variacao=aleatorio(-5,5);
-
-   let ajusteIndividual=ajuste;
-
-   if(i===4){
-    ajusteIndividual=Math.round(ajuste/2);
-   }
-
-   return limitar(
-    v+ajusteTipo+ajusteIndividual+variacao
-   );
+   const a=i===4?Math.round(ajuste/2):ajuste;
+   return limitar(v+ajusteTipo+a+aleatorio(-5,5));
   });
  }
 
- // Evita repetir exatamente a mesma configuração.
  let tentativas=0;
-
- while(
-  valores.join("-")===ultimaSensi &&
-  tentativas<30
- ){
-  valores=valores.map((v,i)=>
-   limitar(v+aleatorio(-3,3))
-  );
+ while(valores.join("-")===ultimaSensi && tentativas<30){
+  valores=valores.map(v=>limitar(v+aleatorio(-3,3)));
   tentativas++;
  }
 
@@ -381,33 +324,25 @@ function gerar(){
 
 function escapar(texto){
  return texto.replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 function copiar(){
-
  const texto=document.getElementById("valores").innerText;
 
  if(navigator.clipboard && window.isSecureContext){
-
   navigator.clipboard.writeText(texto)
    .then(()=>alert("Sensibilidade copiada!"))
    .catch(()=>alert("Não foi possível copiar."));
-
  }else{
-
   const area=document.createElement("textarea");
   area.value=texto;
   document.body.appendChild(area);
   area.select();
   document.execCommand("copy");
   area.remove();
-
   alert("Sensibilidade copiada!");
  }
 }
