@@ -78,8 +78,8 @@ button:active{transform:scale(.97)}
 
 .rodape{margin-top:20px;color:#ccc;font-weight:bold}
 .erro{color:red;font-weight:bold;margin-top:12px}
-#gerador{display:none !important}
-#login{display:block !important}
+#gerador{display:none}
+#login{display:block}
 .aviso{color:#bbb;font-size:12px;margin-top:15px}
 .info{color:#aaa;font-size:13px;margin-top:12px}
 </style>
@@ -176,35 +176,25 @@ button:active{transform:scale(.97)}
 <script>
 const SENHA_CORRETA = "LR007";
 
-document.addEventListener("DOMContentLoaded", function(){
+function entrar(){
+ const campoSenha=document.getElementById("senha");
+ const login=document.getElementById("login");
+ const gerador=document.getElementById("gerador");
+ const erro=document.getElementById("erro");
 
- const login = document.getElementById("login");
- const gerador = document.getElementById("gerador");
- const campoSenha = document.getElementById("senha");
- const erro = document.getElementById("erro");
+ if(campoSenha.value.trim() === SENHA_CORRETA){
+  login.style.display="none";
+  gerador.style.display="block";
+  erro.innerText="";
+ }else{
+  erro.innerText="❌ SENHA INCORRETA!";
+  campoSenha.value="";
+  campoSenha.focus();
+ }
+}
 
- login.style.display = "block";
- gerador.style.display = "none";
-
- window.entrar = function(){
-
-  if(campoSenha.value === SENHA_CORRETA){
-   login.style.display = "none";
-   gerador.style.display = "block";
-   erro.innerText = "";
-  }else{
-   erro.innerText = "❌ SENHA INCORRETA!";
-   campoSenha.value = "";
-   campoSenha.focus();
-  }
- };
-
- campoSenha.addEventListener("keydown",function(e){
-  if(e.key === "Enter"){
-   window.entrar();
-  }
- });
-
+document.getElementById("senha").addEventListener("keydown",function(e){
+ if(e.key==="Enter") entrar();
 });
 
 const nomes=[
@@ -264,7 +254,6 @@ function ajusteDoCelular(marca,modelo){
 }
 
 function gerar(){
-
  const marca=document.getElementById("marca").value;
  const modelo=document.getElementById("modelo").value.trim();
  const jogador=document.getElementById("jogador").value;
@@ -350,4 +339,5 @@ function copiar(){
 
 </body>
 </html>
+
 
