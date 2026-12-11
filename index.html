@@ -196,32 +196,46 @@ document.getElementById("senha").addEventListener("keydown",function(e){
 });
 
 const nomes=[
- "Geral","Ponto vermelho","Mira 2x",
- "Mira 4x","Mira AWM","Olhadinha"
+ "Geral",
+ "Ponto vermelho",
+ "Mira 2x",
+ "Mira 4x",
+ "Mira AWM",
+ "Olhadinha"
 ];
 
-const faixas={
- baixa:[[90,120],[80,115],[70,105],[55,95],[25,55],[65,105]],
- media:[[145,170],[135,165],[120,160],[105,150],[35,75],[115,160]],
- alta:[[180,200],[175,200],[165,195],[150,190],[50,100],[165,200]]
+// Perfis-base equilibrados por tipo
+const perfis={
+ baixa:[145,138,128,112,48,120],
+ media:[168,162,150,135,58,145],
+ alta:[190,185,175,158,68,175]
 };
 
+// Referências de estilo para inspiração.
+// Não são configurações oficiais verificadas dos jogadores.
 const jogadores={
- "Nobru":[195,190,180,165,75,185],
- "Cerol":[190,185,175,160,70,180],
- "Bak":[185,180,170,155,65,175],
- "Two9":[200,195,185,175,80,195],
- "El Gato":[190,185,180,165,75,185],
- "Thurzin":[200,195,190,180,85,195],
- "Level Up":[185,180,175,160,65,175],
- "Pires":[190,185,175,165,70,180],
- "Japa":[190,180,175,160,70,180],
- "PHZIN7":[200,195,185,175,80,195],
- "LDZIN":[190,185,175,160,65,180],
- "BLACK":[195,190,180,170,75,185],
- "CHATACO":[185,180,170,160,65,175],
- "MANOMAX":[190,185,175,165,70,185],
- "DEUSA":[195,190,185,175,80,190]
+ "Nobru":[190,186,174,157,67,176],
+ "Cerol":[185,180,170,155,65,172],
+ "Bak":[180,176,165,150,60,168],
+ "Two9":[193,188,178,162,72,180],
+ "El Gato":[187,183,172,156,67,175],
+ "Thurzin":[194,190,181,165,74,183],
+ "Level Up":[182,178,168,152,62,170],
+ "Pires":[188,183,173,158,66,174],
+ "Japa":[186,180,170,154,65,172],
+ "PHZIN7":[193,188,178,162,72,180],
+ "LDZIN":[185,181,170,154,63,173],
+ "BLACK":[190,185,175,160,68,178],
+ "CHATACO":[182,177,167,152,62,169],
+ "MANOMAX":[187,183,173,158,67,176],
+ "DEUSA":[191,187,178,163,72,180]
+};
+
+// Ajustes de intensidade
+const intensidade={
+ baixa:-22,
+ media:-11,
+ alta:0
 };
 
 let ultimaSensi="";
@@ -234,21 +248,46 @@ function limitar(v){
  return Math.max(0,Math.min(200,Math.round(v)));
 }
 
-function ajusteDoCelular(marca,modelo){
- const nome=(marca+" "+modelo).toLowerCase();
- let ajuste=0;
+// Ajuste leve por categoria de aparelho.
+// Não presume desempenho exato apenas pela marca.
+function ajusteDoCelular(modelo){
+ const nome=modelo.toLowerCase();
 
- if(/ultra|pro|max|plus|edge|gaming|gt|rog|fold/i.test(nome)) ajuste=3;
- if(/core|lite|go|play|a0[1-5]|redmi 1[0-3]a/i.test(nome)) ajuste=-3;
+ if(/ultra|gaming|rog|gt|pro max/i.test(nome)){
+  return 2;
+ }
 
- const ajustesMarca={
- Samsung:0,Motorola:1,Xiaomi:2,Redmi:1,POCO:3,
- iPhone:2,Realme:1,Infinix:1,Tecno:0,ASUS:3,
- OPPO:1,Vivo:1,Huawei:0,Honor:1,
- "Google Pixel":2,Nokia:0,OnePlus:2
- };
+ if(/core|lite|go|play|a0[1-5]|redmi 1[0-3]a/i.test(nome)){
+  return -2;
+ }
 
- return ajuste+(ajustesMarca[marca]||0);
+ return 0;
+}
+
+// Variações pequenas para preservar o perfil
+function variar(valor,indice){
+ let variacao=aleatorio(-3,3);
+
+ // AWM recebe variação ainda menor
+ if(indice===4){
+  variacao=aleatorio(-2,2);
+ }
+
+ return limitar(valor+variacao);
+}
+
+// Ajuste de equilíbrio entre as miras
+function equilibrar(valores){
+ valores[0]=limitar(valores[0]);
+ valores[1]=limitar(valores[1]);
+
+ // As miras de maior zoom ficam progressivamente
+ // mais controladas que a geral.
+ valores[2]=Math.min(valores[2],valores[1]);
+ valores[3]=Math.min(valores[3],valores[2]);
+ valores[4]=Math.min(valores[4],100);
+
+ return valores.map(limitar);
 }
 
 function gerar(){
@@ -262,27 +301,35 @@ function gerar(){
   return;
  }
 
- const ajuste=ajusteDoCelular(marca,modelo);
- let valores=[];
+ const ajuste=ajusteDoCelular(modelo);
+ let base;
 
  if(jogador==="Minha própria sensi"){
-  valores=faixas[tipo].map((f,i)=>{
-   let a=i===4?Math.round(ajuste/2):ajuste;
-   return limitar(aleatorio(f[0],f[1])+a);
-  });
+  base=[...perfis[tipo]];
  }else{
-  const base=jogadores[jogador];
-  const ajusteTipo={baixa:-35,media:-18,alta:0}[tipo];
-
-  valores=base.map((v,i)=>{
-   const a=i===4?Math.round(ajuste/2):ajuste;
-   return limitar(v+ajusteTipo+a+aleatorio(-5,5));
-  });
+  base=jogadores[jogador].map(v=>
+   limitar(v+intensidade[tipo])
+  );
  }
 
+ // Ajuste pequeno para o aparelho selecionado
+ let valores=base.map((v,i)=>{
+  const ajusteMira=i===4?Math.round(ajuste/2):ajuste;
+  return variar(v+ajusteMira,i);
+ });
+
+ valores=equilibrar(valores);
+
+ // Evita repetir exatamente a geração anterior
  let tentativas=0;
- while(valores.join("-")===ultimaSensi && tentativas<30){
-  valores=valores.map(v=>limitar(v+aleatorio(-3,3)));
+
+ while(valores.join("-")===ultimaSensi && tentativas<20){
+  valores=base.map((v,i)=>{
+   const ajusteMira=i===4?Math.round(ajuste/2):ajuste;
+   return variar(v+ajusteMira,i);
+  });
+
+  valores=equilibrar(valores);
   tentativas++;
  }
 
@@ -293,7 +340,7 @@ function gerar(){
   <p>📲 Modelo: ${escapar(modelo)}</p>
   <p>🎮 Jogador: ${escapar(jogador)}</p>
   <p>🔥 Tipo: ${tipo.toUpperCase()}</p>
-  <p class="info">🐅 FURIAS SENSI - CONFIGURAÇÃO GERADA</p>
+  <p class="info">🐅 FURIAS SENSI - PERFIL AJUSTADO</p>
  `;
 
  nomes.forEach((nome,i)=>{
@@ -311,8 +358,11 @@ function gerar(){
 
 function escapar(texto){
  return texto.replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
@@ -337,6 +387,7 @@ function copiar(){
 
 </body>
 </html>
+
 
 
 
