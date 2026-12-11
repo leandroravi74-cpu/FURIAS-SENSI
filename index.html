@@ -80,8 +80,10 @@ button:active{transform:scale(.97)}
 .erro{color:red;font-weight:bold;margin-top:12px}
 #gerador{display:none}
 .aviso{color:#bbb;font-size:12px;margin-top:15px}
+.info{color:#aaa;font-size:13px;margin-top:12px}
 </style>
-</head>
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="shortcut icon" href="./favicon.png"> <head>
 
 <body>
 
@@ -162,7 +164,10 @@ button:active{transform:scale(.97)}
   <button onclick="copiar()">📋 COPIAR SENSI</button>
  </div>
 
- <p class="aviso">Valores sugeridos para testar e ajustar no jogo.</p>
+ <p class="aviso">
+  Valores sugeridos para testar e ajustar no jogo.
+ </p>
+
  <div class="rodape">🐅 FURIAS SENSI 🐅</div>
 </div>
 
@@ -185,33 +190,47 @@ document.getElementById("senha").addEventListener("keydown",e=>{
 });
 
 const nomes=[
- "Geral","Ponto vermelho","Mira 2x",
- "Mira 4x","Mira AWM","Olhadinha"
+ "Geral",
+ "Ponto vermelho",
+ "Mira 2x",
+ "Mira 4x",
+ "Mira AWM",
+ "Olhadinha"
 ];
 
+// Faixas revisadas para cada tipo.
 const faixas={
- baixa:[[65,95],[55,90],[45,85],[35,75],[15,45],[40,80]],
- media:[[105,145],[95,140],[85,130],[70,120],[25,65],[70,120]],
- alta:[[155,195],[145,190],[135,185],[120,180],[45,90],[115,175]]
+ baixa:[
+  [90,120],[80,115],[70,105],
+  [55,95],[25,55],[65,105]
+ ],
+ media:[
+  [145,170],[135,165],[120,160],
+  [105,150],[35,75],[115,160]
+ ],
+ alta:[
+  [180,200],[175,200],[165,195],
+  [150,190],[50,100],[165,200]
+ ]
 };
 
-// Perfis de referência fictícios, inspirados em estilos de jogo.
+// Estilos de referência fictícios.
 const jogadores={
- "Nobru":[190,180,165,150,65,170],
- "Cerol":[180,170,155,145,60,155],
- "Bak":[175,165,150,140,55,150],
- "Two9":[195,185,175,160,70,180],
- "El Gato":[185,175,165,150,65,165],
- "Thurzin":[195,190,180,170,75,185],
- "Level Up":[175,165,155,140,55,150],
- "Pires":[185,175,160,150,60,160],
- "Japa":[180,170,155,145,60,155],
- "PHZIN7":[195,185,175,165,70,180],
- "LDZIN":[180,170,160,145,55,160],
- "BLACK":[190,180,165,155,65,170],
- "CHATACO":[175,170,155,145,55,155],
- "MANOMAX":[185,175,160,150,60,165],
- "DEUSA":[190,180,170,160,70,175]
+ "Nobru":[195,190,180,165,75,185],
+ "Cerol":[190,185,175,160,70,180],
+ "Bak":[185,180,170,155,65,175],
+ "Two9":[200,195,185,175,80,195],
+ "El Gato":[190,185,180,165,75,185],
+ "Thurzin":[200,195,190,180,85,195],
+ "Level Up":[185,180,175,160,65,175],
+ "Pires":[190,185,175,165,70,180],
+ "Japa":[190,180,175,160,70,180],
+ "PHZIN7":[200,195,185,175,80,195],
+ "LDZIN":[190,185,175,160,65,180],
+ "BLACK":[195,190,180,170,75,185],
+ "CHATACO":[185,180,170,160,65,175],
+ "MANOMAX":[190,185,175,165,70,185],
+ "DEUSA":[195,190,185,175,80,190]
 };
 
 let ultimaSensi="";
@@ -224,12 +243,49 @@ function limitar(v){
  return Math.max(0,Math.min(200,Math.round(v)));
 }
 
-function hash(texto){
- let h=0;
- for(let i=0;i<texto.length;i++){
-  h=(h*31+texto.charCodeAt(i))|0;
+// Pequeno ajuste baseado no modelo informado.
+function ajusteDoCelular(marca,modelo){
+
+ const nome=(marca+" "+modelo).toLowerCase();
+
+ let ajuste=0;
+
+ // Modelos com nomes que indicam linhas mais avançadas.
+ if(
+  /ultra|pro|max|plus|edge|gaming|gt|rog|fold/i.test(nome)
+ ){
+  ajuste=3;
  }
- return Math.abs(h);
+
+ // Linhas de entrada ou modelos básicos.
+ if(
+  /core|lite|go|play|a0[1-5]|redmi 1[0-3]a/i.test(nome)
+ ){
+  ajuste=-3;
+ }
+
+ // Ajuste leve por marca, sem presumir desempenho real.
+ const ajustesMarca={
+  "Samsung":0,
+  "Motorola":1,
+  "Xiaomi":2,
+  "Redmi":1,
+  "POCO":3,
+  "iPhone":2,
+  "Realme":1,
+  "Infinix":1,
+  "Tecno":0,
+  "ASUS":3,
+  "OPPO":1,
+  "Vivo":1,
+  "Huawei":0,
+  "Honor":1,
+  "Google Pixel":2,
+  "Nokia":0,
+  "OnePlus":2
+ };
+
+ return ajuste+(ajustesMarca[marca]||0);
 }
 
 function gerar(){
@@ -244,23 +300,22 @@ function gerar(){
   return;
  }
 
- const identificador=(marca+" "+modelo).toLowerCase();
- const aparelho=hash(identificador);
+ const ajuste=ajusteDoCelular(marca,modelo);
 
- // Ajustes leves de referência por aparelho.
- const ajusteAparelho=(aparelho%13)-6;
-
- // Pequenos ajustes de geração para evitar repetições.
  let valores=[];
 
  if(jogador==="Minha própria sensi"){
 
   valores=faixas[tipo].map((f,i)=>{
-   let ajuste=ajusteAparelho;
+   let ajusteIndividual=ajuste;
 
-   if(i===4)ajuste=Math.round(ajuste/2);
+   if(i===4){
+    ajusteIndividual=Math.round(ajuste/2);
+   }
 
-   return limitar(aleatorio(f[0],f[1])+ajuste);
+   return limitar(
+    aleatorio(f[0],f[1])+ajusteIndividual
+   );
   });
 
  }else{
@@ -269,22 +324,35 @@ function gerar(){
 
   const ajusteTipo={
    baixa:-35,
-   media:-15,
+   media:-18,
    alta:0
   }[tipo];
 
   valores=base.map((v,i)=>{
-   const variacao=aleatorio(-9,9);
-   const ajuste=i===4?Math.round(ajusteTipo/2):ajusteTipo;
+   const variacao=aleatorio(-5,5);
 
-   return limitar(v+ajuste+ajusteAparelho+variacao);
+   let ajusteIndividual=ajuste;
+
+   if(i===4){
+    ajusteIndividual=Math.round(ajuste/2);
+   }
+
+   return limitar(
+    v+ajusteTipo+ajusteIndividual+variacao
+   );
   });
  }
 
+ // Evita repetir exatamente a mesma configuração.
  let tentativas=0;
 
- while(valores.join("-")===ultimaSensi && tentativas<30){
-  valores=valores.map((v,i)=>limitar(v+aleatorio(-5,5)));
+ while(
+  valores.join("-")===ultimaSensi &&
+  tentativas<30
+ ){
+  valores=valores.map((v,i)=>
+   limitar(v+aleatorio(-3,3))
+  );
   tentativas++;
  }
 
@@ -295,6 +363,7 @@ function gerar(){
   <p>📲 Modelo: ${escapar(modelo)}</p>
   <p>🎮 Jogador: ${escapar(jogador)}</p>
   <p>🔥 Tipo: ${tipo.toUpperCase()}</p>
+  <p class="info">🐅 FURIAS SENSI - CONFIGURAÇÃO GERADA</p>
  `;
 
  nomes.forEach((nome,i)=>{
@@ -321,19 +390,24 @@ function escapar(texto){
 }
 
 function copiar(){
+
  const texto=document.getElementById("valores").innerText;
 
  if(navigator.clipboard && window.isSecureContext){
+
   navigator.clipboard.writeText(texto)
    .then(()=>alert("Sensibilidade copiada!"))
    .catch(()=>alert("Não foi possível copiar."));
+
  }else{
+
   const area=document.createElement("textarea");
   area.value=texto;
   document.body.appendChild(area);
   area.select();
   document.execCommand("copy");
   area.remove();
+
   alert("Sensibilidade copiada!");
  }
 }
@@ -341,3 +415,4 @@ function copiar(){
 
 </body>
 </html>
+
