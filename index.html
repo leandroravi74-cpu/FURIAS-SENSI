@@ -17,42 +17,50 @@ body{
 
 .container{max-width:480px;margin:auto;position:relative;padding-top:45px}
 
-.logo{width:160px;height:160px;object-fit:contain;margin:10px auto}
+.logo{
+ width:160px;height:160px;object-fit:contain;
+ margin:10px auto;display:block;
+}
 
 h1{
  font-size:38px;font-weight:900;
  background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet,red);
- background-size:300%;color:transparent;background-clip:text;
- -webkit-background-clip:text;animation:colorido 5s linear infinite
+ background-size:300%;color:transparent;
+ background-clip:text;-webkit-background-clip:text;
+ animation:colorido 5s linear infinite;
 }
 
 @keyframes colorido{to{background-position:300%}}
 
 .card{
- background:#151515;border:2px solid #b00000;border-radius:16px;
- padding:20px;margin:18px 0;box-shadow:0 0 15px #750000
+ background:#151515;border:2px solid #b00000;
+ border-radius:16px;padding:20px;margin:18px 0;
+ box-shadow:0 0 15px #750000;
 }
 
 h2{color:#ff3030;font-weight:900}
 
 input,select{
- width:100%;padding:14px;margin:8px 0;border-radius:9px;
- border:1px solid #ff3030;background:#252525;color:white;
- font-size:15px;font-weight:bold
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:9px;border:1px solid #ff3030;
+ background:#252525;color:white;
+ font-size:15px;font-weight:bold;
 }
 
 button{
- width:100%;padding:14px;margin-top:12px;border:0;
- border-radius:10px;background:linear-gradient(90deg,#b00000,#ff2525);
- color:white;font-weight:900;font-size:16px;cursor:pointer
+ width:100%;padding:14px;margin-top:12px;
+ border:0;border-radius:10px;
+ background:linear-gradient(90deg,#b00000,#ff2525);
+ color:white;font-weight:900;font-size:16px;
+ cursor:pointer;
 }
 
 button:active{transform:scale(.97)}
 
 .resultado{
- background:#252525;border:1px solid #ff3030;border-radius:10px;
- padding:12px;margin:9px 0;display:flex;
- justify-content:space-between;align-items:center
+ background:#252525;border:1px solid #ff3030;
+ border-radius:10px;padding:12px;margin:9px 0;
+ display:flex;justify-content:space-between;align-items:center;
 }
 
 .valor{color:#ff3939;font-size:22px;font-weight:900}
@@ -65,12 +73,16 @@ button:active{transform:scale(.97)}
 .configuracoes button{width:48px;height:48px;padding:5px;font-size:25px}
 
 .pix{
- background:#252525;border:2px solid #ff3030;border-radius:12px;
- padding:18px;margin:15px 0;color:white;font-size:23px;
- font-weight:900;letter-spacing:1px
+ background:#252525;border:2px solid #ff3030;
+ border-radius:12px;padding:18px;margin:15px 0;
+ color:white;font-size:23px;font-weight:900;
+ letter-spacing:1px;
 }
 
 .voltar{background:#333;border:1px solid #ff3030}
+
+.secao{color:#ff7777;font-size:12px;margin-top:15px}
+
 </style>
 </head>
 
@@ -81,11 +93,15 @@ button:active{transform:scale(.97)}
 <button onclick="abrirApoio()" title="Apoiar projeto">⚙️</button>
 </div>
 
-<img src="furia-logo.png" class="logo" alt="Tigre Fúrias Sensi"
+<img src="furia-logo.png" class="logo"
+alt="Tigre Fúrias Sensi"
 onerror="this.style.display='none'">
 
 <h1>🔥 FÚRIAS SENSI 🔥</h1>
-<p>SEU GERADOR DE SENSIBILIDADE</p>
+<p>GERADOR DE SENSIBILIDADE</p>
+<p class="pequeno">INSPIRADO NO ESTILO HASHIRAS + FANTA SENSI</p>
+
+<!-- LOGIN -->
 
 <div class="card" id="login">
 <h2>🔐 ACESSO FÚRIAS</h2>
@@ -94,10 +110,13 @@ onerror="this.style.display='none'">
 <p id="erro" class="erro"></p>
 </div>
 
+<!-- GERADOR -->
+
 <div id="gerador">
 
 <div class="card">
 <h2>📱 SEU CELULAR</h2>
+
 <select id="marca">
 <option value="">Escolha a marca</option>
 <option>Samsung</option>
@@ -124,6 +143,7 @@ onerror="this.style.display='none'">
 
 <div class="card">
 <h2>🎮 ESCOLHA SEU JOGADOR</h2>
+
 <select id="jogador">
 <option>Minha própria sensi</option>
 <option>Nobru</option>
@@ -161,10 +181,13 @@ onerror="this.style.display='none'">
 
 <div class="card">
 <h2>⚡ TIPO DE SENSIBILIDADE</h2>
+
 <select id="tipo">
 <option value="baixa">Baixa</option>
 <option value="media">Média</option>
-<option value="alta" selected>Alta</option>
+<option value="alta" selected>Alta equilibrada</option>
+<option value="agressiva">Alta agressiva</option>
+<option value="precisao">Alta precisão</option>
 </select>
 
 <button onclick="gerar()">🔥 GERAR MELHOR SENSIBILIDADE</button>
@@ -183,7 +206,15 @@ onerror="this.style.display='none'">
 <p class="pequeno" id="mensagem"></p>
 </div>
 
+<div class="card">
+<h2>💎 FÚRIAS SENSI</h2>
+<p>Velocidade, controle e precisão!</p>
+<p>🐯 SEU JOGO, SUA SENSI!</p>
 </div>
+
+</div>
+
+<!-- APOIO -->
 
 <div id="apoio">
 <div class="card">
@@ -211,6 +242,7 @@ const SENHA="LR007";
 
 let telaAnterior="login";
 let ultimaSensi="";
+let dadosAtuais={};
 
 function entrar(){
  const senha=document.getElementById("senha").value.trim();
@@ -229,7 +261,9 @@ document.getElementById("senha").addEventListener("keydown",e=>{
 });
 
 function abrirApoio(){
- telaAnterior=document.getElementById("gerador").style.display==="block"?"gerador":"login";
+ telaAnterior=
+ document.getElementById("gerador").style.display==="block"
+ ?"gerador":"login";
 
  document.getElementById("login").style.display="none";
  document.getElementById("gerador").style.display="none";
@@ -275,8 +309,16 @@ const faixas={
   [100,130],[45,75],[95,125]
  ],
  alta:[
-  [159,175],[162,185],[181,195],
-  [131,155],[91,110],[141,160]
+  [165,180],[170,185],[175,190],
+  [155,175],[85,110],[145,170]
+ ],
+ agressiva:[
+  [180,195],[180,195],[185,198],
+  [165,185],[95,120],[160,185]
+ ],
+ precisao:[
+  [160,178],[165,180],[160,180],
+  [145,165],[75,100],[135,155]
  ]
 };
 
@@ -323,15 +365,12 @@ function gerar(){
  let tentativa=0;
 
  do{
-
   valores=faixas[tipo].map(f=>
    Math.max(0,Math.min(200,
     numero(f[0],f[1])+ajuste
    ))
   );
-
   tentativa++;
-
  }while(
   valores.join(",")===ultimaSensi &&
   tentativa<100
@@ -339,9 +378,13 @@ function gerar(){
 
  ultimaSensi=valores.join(",");
 
+ dadosAtuais={};
+
  let html="";
 
  nomes.forEach((nome,i)=>{
+  dadosAtuais[nome]=valores[i];
+
   html+=`
    <div class="resultado">
     <span>${nome}</span>
@@ -361,17 +404,16 @@ function gerar(){
 
 function copiar(){
 
- if(!ultimaSensi){
+ if(!Object.keys(dadosAtuais).length){
   alert("Gere uma sensibilidade primeiro!");
   return;
  }
 
  let texto="🔥 FÚRIAS SENSI 🔥\n\n";
 
- document.querySelectorAll(".resultado").forEach(item=>{
-  texto+=item.children[0].innerText+": "+
-  item.children[1].innerText+"\n";
- });
+ for(let nome in dadosAtuais){
+  texto+=nome+": "+dadosAtuais[nome]+"\n";
+ }
 
  copiarTexto(texto,"✅ SENSIBILIDADE COPIADA!");
 }
@@ -379,5 +421,6 @@ function copiar(){
 
 </body>
 </html>
+
 
 
