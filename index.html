@@ -5,213 +5,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FÚRIAS SENSI</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- padding:20px;
- color:#ff3030;
- font-family:Arial,sans-serif;
- font-weight:bold;
- text-align:center;
- background:repeating-linear-gradient(
-  90deg,#080808 0 65px,#260000 65px 130px
- );
+ margin:0;padding:20px;color:#ff3030;
+ font-family:Arial,sans-serif;font-weight:bold;text-align:center;
+ background:repeating-linear-gradient(90deg,#080808 0 65px,#260000 65px 130px);
 }
-
-.container{
- max-width:480px;
- margin:auto;
- position:relative;
- padding-top:45px;
-}
-
-.logo{
- width:160px;
- height:160px;
- object-fit:contain;
- margin:10px auto;
-}
-
+.container{max-width:480px;margin:auto;position:relative;padding-top:45px}
+.logo{width:160px;height:160px;object-fit:contain;margin:10px auto}
 h1{
- font-size:38px;
- font-weight:900;
- background:linear-gradient(
-  90deg,red,orange,yellow,lime,cyan,blue,violet,red
- );
- background-size:300%;
- color:transparent;
- background-clip:text;
- -webkit-background-clip:text;
- animation:colorido 5s linear infinite;
+ font-size:38px;font-weight:900;
+ background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet,red);
+ background-size:300%;color:transparent;background-clip:text;
+ -webkit-background-clip:text;animation:colorido 5s linear infinite
 }
-
-@keyframes colorido{
- to{background-position:300%}
-}
-
+@keyframes colorido{to{background-position:300%}}
 .card{
- background:#151515;
- border:2px solid #b00000;
- border-radius:16px;
- padding:20px;
- margin:18px 0;
- box-shadow:0 0 15px #750000;
+ background:#151515;border:2px solid #b00000;border-radius:16px;
+ padding:20px;margin:18px 0;box-shadow:0 0 15px #750000
 }
-
-h2{
- color:#ff3030;
- font-weight:900;
-}
-
-p,span,label{
- font-weight:bold;
-}
-
+h2{color:#ff3030;font-weight:900}
 input,select{
- width:100%;
- padding:14px;
- margin:8px 0;
- border-radius:9px;
- border:1px solid #ff3030;
- background:#252525;
- color:white;
- font-size:15px;
- font-weight:bold;
+ width:100%;padding:14px;margin:8px 0;border-radius:9px;
+ border:1px solid #ff3030;background:#252525;color:white;
+ font-size:15px;font-weight:bold
 }
-
 button{
- width:100%;
- padding:14px;
- margin-top:12px;
- border:0;
- border-radius:10px;
- background:linear-gradient(90deg,#b00000,#ff2525);
- color:white;
- font-weight:900;
- font-size:16px;
- cursor:pointer;
+ width:100%;padding:14px;margin-top:12px;border:0;
+ border-radius:10px;background:linear-gradient(90deg,#b00000,#ff2525);
+ color:white;font-weight:900;font-size:16px;cursor:pointer
 }
-
-button:active{
- transform:scale(.97);
-}
-
+button:active{transform:scale(.97)}
 .resultado{
- background:#252525;
- border:1px solid #ff3030;
- border-radius:10px;
- padding:12px;
- margin:9px 0;
- display:flex;
- justify-content:space-between;
- align-items:center;
+ background:#252525;border:1px solid #ff3030;border-radius:10px;
+ padding:12px;margin:9px 0;display:flex;
+ justify-content:space-between;align-items:center
 }
-
-.valor{
- color:#ff3939;
- font-size:22px;
- font-weight:900;
-}
-
-.erro{
- color:#ff4444;
- font-weight:bold;
-}
-
-.pequeno{
- color:#aaa;
- font-size:12px;
-}
-
-#gerador,#apoio{
- display:none;
-}
-
-.configuracoes{
- position:absolute;
- top:0;
- right:0;
-}
-
-.configuracoes button{
- width:48px;
- height:48px;
- padding:5px;
- font-size:25px;
-}
-
+.valor{color:#ff3939;font-size:22px;font-weight:900}
+.erro{color:#ff4444}
+.pequeno{color:#aaa;font-size:12px}
+#gerador,#apoio{display:none}
+.configuracoes{position:absolute;top:0;right:0}
+.configuracoes button{width:48px;height:48px;padding:5px;font-size:25px}
 .pix{
- background:#252525;
- border:2px solid #ff3030;
- border-radius:12px;
- padding:18px;
- margin:15px 0;
- color:white;
- font-size:23px;
- font-weight:900;
- letter-spacing:1px;
+ background:#252525;border:2px solid #ff3030;border-radius:12px;
+ padding:18px;margin:15px 0;color:white;font-size:23px;
+ font-weight:900;letter-spacing:1px
 }
-
-.voltar{
- background:#333;
- border:1px solid #ff3030;
-}
-
+.voltar{background:#333;border:1px solid #ff3030}
 </style>
 </head>
-
 <body>
-
 <div class="container">
 
-<!-- ENGRENAGEM -->
-
 <div class="configuracoes">
-<button onclick="abrirApoio()" title="Apoiar o projeto">
-⚙️
-</button>
+<button onclick="abrirApoio()" title="Apoiar projeto">⚙️</button>
 </div>
 
-<!-- LOGO -->
-
-<img src="furia-logo.png"
-class="logo"
-alt="Tigre Fúrias Sensi"
+<img src="furia-logo.png" class="logo" alt="Tigre Fúrias Sensi"
 onerror="this.style.display='none'">
 
 <h1>🔥 FÚRIAS SENSI 🔥</h1>
-
 <p>SEU GERADOR DE SENSIBILIDADE</p>
 
-<!-- LOGIN -->
-
 <div class="card" id="login">
-
 <h2>🔐 ACESSO FÚRIAS</h2>
-
-<input
-type="password"
-id="senha"
-placeholder="Digite sua senha"
->
-
+<input type="password" id="senha" placeholder="Digite sua senha">
 <button onclick="entrar()">ENTRAR</button>
-
 <p id="erro" class="erro"></p>
-
 </div>
-
-<!-- GERADOR -->
 
 <div id="gerador">
 
 <div class="card">
-
 <h2>📱 SEU CELULAR</h2>
-
 <select id="marca">
 <option value="">Escolha a marca</option>
 <option>Samsung</option>
@@ -232,20 +100,12 @@ placeholder="Digite sua senha"
 <option>Nokia</option>
 <option>OnePlus</option>
 </select>
-
-<input
-id="modelo"
-placeholder="Digite o modelo do celular"
->
-
+<input id="modelo" placeholder="Digite o modelo do celular">
 </div>
 
 <div class="card">
-
 <h2>🎮 ESCOLHA SEU JOGADOR</h2>
-
 <select id="jogador">
-
 <option>Minha própria sensi</option>
 <option>Nobru</option>
 <option>Cerol</option>
@@ -262,7 +122,6 @@ placeholder="Digite o modelo do celular"
 <option>CHATACO</option>
 <option>MANOMAX</option>
 <option>DEUSA</option>
-<option>PlayHard</option>
 <option>Babi</option>
 <option>Buxexa</option>
 <option>GS</option>
@@ -270,8 +129,6 @@ placeholder="Digite o modelo do celular"
 <option>Kroonos</option>
 <option>Piuzinho</option>
 <option>Crusher Fooxi</option>
-<option>Alok</option>
-<option>TheDonato</option>
 <option>Voltan</option>
 <option>JapaBKR</option>
 <option>Syaz</option>
@@ -280,432 +137,199 @@ placeholder="Digite o modelo do celular"
 <option>Ingredy Barbi</option>
 <option>Mob</option>
 <option>Gorila</option>
-
 </select>
-
 </div>
 
 <div class="card">
-
 <h2>⚡ TIPO DE SENSIBILIDADE</h2>
-
 <select id="tipo">
 <option value="baixa">Baixa</option>
 <option value="media">Média</option>
 <option value="alta" selected>Alta</option>
 </select>
-
-<button onclick="gerar()">
-🔥 GERAR MELHOR SENSIBILIDADE
-</button>
-
+<button onclick="gerar()">🔥 GERAR MELHOR SENSIBILIDADE</button>
 </div>
 
 <div class="card">
-
 <h2>🐅 SUA SENSIBILIDADE</h2>
-
 <div id="resultados">
 <p>Suas sensibilidades aparecerão aqui.</p>
 </div>
-
-<button onclick="gerar()">
-🔄 GERAR OUTRA SENSI
-</button>
-
-<button onclick="copiar()">
-📋 COPIAR SENSIBILIDADE
-</button>
-
+<button onclick="gerar()">🔄 GERAR OUTRA SENSI</button>
+<button onclick="copiar()">📋 COPIAR SENSIBILIDADE</button>
 <p class="pequeno" id="mensagem"></p>
-
 </div>
-
 </div>
-
-<!-- PÁGINA DE APOIO -->
 
 <div id="apoio">
-
 <div class="card">
-
 <h2>🐅 APOIE O FÚRIAS SENSI</h2>
-
 <p>❤️ AJUDE NOSSO PROJETO A CRESCER!</p>
-
-<p>
-Sua contribuição ajuda a manter nosso projeto.
-</p>
-
+<p>Sua contribuição ajuda a manter nosso projeto.</p>
 <h2>💠 PIX PARA APOIAR</h2>
-
-<div class="pix" id="chavePix">
-21959139562
+<div class="pix">21959139562</div>
+<button onclick="copiarPix()">📋 COPIAR CHAVE PIX</button>
+<p class="pequeno">Obrigado por apoiar o FÚRIAS SENSI!</p>
+<button class="voltar" onclick="fecharApoio()">🔙 VOLTAR</button>
 </div>
-
-<button onclick="copiarPix()">
-📋 COPIAR CHAVE PIX
-</button>
-
-<p class="pequeno">
-Obrigado por apoiar o FÚRIAS SENSI!
-</p>
-
-<button class="voltar" onclick="fecharApoio()">
-🔙 VOLTAR
-</button>
-
-</div>
-
 </div>
 
 </div>
 
 <script>
-
-// SENHA
-
 const SENHA="LR007";
-
 let telaAnterior="login";
+let ultimaSensi="";
 
 function entrar(){
-
-let senha=document.getElementById("senha").value.trim();
-
-if(senha===SENHA){
-
-document.getElementById("login").style.display="none";
-document.getElementById("gerador").style.display="block";
-document.getElementById("erro").innerText="";
-
-}else{
-
-document.getElementById("erro").innerText=
-"❌ SENHA INCORRETA!";
-
-}
-
+ const senha=document.getElementById("senha").value.trim();
+ if(senha===SENHA){
+  document.getElementById("login").style.display="none";
+  document.getElementById("gerador").style.display="block";
+  document.getElementById("erro").innerText="";
+ }else{
+  document.getElementById("erro").innerText="❌ SENHA INCORRETA!";
+ }
 }
 
 document.getElementById("senha").addEventListener("keydown",e=>{
-if(e.key==="Enter") entrar();
+ if(e.key==="Enter") entrar();
 });
 
-
-// PÁGINA DE APOIO
-
 function abrirApoio(){
-
-if(document.getElementById("gerador").style.display==="block"){
-telaAnterior="gerador";
-}else{
-telaAnterior="login";
-}
-
-document.getElementById("login").style.display="none";
-document.getElementById("gerador").style.display="none";
-document.getElementById("apoio").style.display="block";
-
+ telaAnterior=document.getElementById("gerador").style.display==="block"?"gerador":"login";
+ document.getElementById("login").style.display="none";
+ document.getElementById("gerador").style.display="none";
+ document.getElementById("apoio").style.display="block";
 }
 
 function fecharApoio(){
-
-document.getElementById("apoio").style.display="none";
-
-document.getElementById(telaAnterior).style.display="block";
-
+ document.getElementById("apoio").style.display="none";
+ document.getElementById(telaAnterior).style.display="block";
 }
 
+function copiarTexto(texto,mensagem){
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(texto)
+   .then(()=>alert(mensagem))
+   .catch(()=>copiarAlternativo(texto,mensagem));
+ }else{
+  copiarAlternativo(texto,mensagem);
+ }
+}
 
-// COPIAR PIX
+function copiarAlternativo(texto,mensagem){
+ const campo=document.createElement("textarea");
+ campo.value=texto;
+ document.body.appendChild(campo);
+ campo.select();
+ document.execCommand("copy");
+ campo.remove();
+ alert(mensagem);
+}
 
 function copiarPix(){
-
-let chave="21959139562";
-
-if(navigator.clipboard && window.isSecureContext){
-
-navigator.clipboard.writeText(chave)
-.then(()=>{
-alert("✅ CHAVE PIX COPIADA!");
-})
-.catch(()=>{
-copiarAlternativoPix(chave);
-});
-
-}else{
-
-copiarAlternativoPix(chave);
-
+ copiarTexto("21959139562","✅ CHAVE PIX COPIADA!");
 }
-
-}
-
-function copiarAlternativoPix(texto){
-
-let campo=document.createElement("textarea");
-campo.value=texto;
-document.body.appendChild(campo);
-campo.select();
-document.execCommand("copy");
-campo.remove();
-
-alert("✅ CHAVE PIX COPIADA!");
-
-}
-
-
-// FAIXAS DE SENSIBILIDADE
 
 const faixas={
-
-baixa:[
-[80,110],
-[75,105],
-[70,100],
-[60,95],
-[25,65],
-[55,90]
-],
-
-media:[
-[110,155],
-[105,150],
-[95,145],
-[85,135],
-[35,80],
-[75,120]
-],
-
-alta:[
-[155,190],
-[145,185],
-[135,180],
-[115,165],
-[40,90],
-[90,145]
-]
-
+ baixa:[
+  [85,110],[90,120],[85,115],
+  [75,105],[30,60],[65,95]
+ ],
+ media:[
+  [110,140],[115,150],[105,140],
+  [90,125],[35,70],[80,115]
+ ],
+ alta:[
+  [140,175],[145,185],[130,170],
+  [110,150],[40,80],[90,130]
+ ]
 };
-
-
-// PERFIS DE JOGADORES
 
 const jogadores={
-
-"Nobru":5,
-"Cerol":4,
-"Bak":3,
-"Two9":5,
-"El Gato":2,
-"Thurzin":6,
-"Level Up":4,
-"Pires":3,
-"Japa":5,
-"PHZIN7":5,
-"LDZIN":4,
-"BLACK":3,
-"CHATACO":2,
-"MANOMAX":5,
-"DEUSA":3,
-"PlayHard":3,
-"Babi":4,
-"Buxexa":5,
-"GS":4,
-"Freitas":3,
-"Kroonos":5,
-"Piuzinho":4,
-"Crusher Fooxi":3,
-"Alok":3,
-"TheDonato":5,
-"Voltan":4,
-"JapaBKR":5,
-"Syaz":4,
-"B4 Yago":5,
-"Belgas TV":3,
-"Ingredy Barbi":3,
-"Mob":4,
-"Gorila":5,
-"Minha própria sensi":0
-
+ "Nobru":0,"Cerol":0,"Bak":0,"Two9":0,
+ "El Gato":0,"Thurzin":0,"Level Up":0,
+ "Pires":0,"Japa":0,"PHZIN7":0,"LDZIN":0,
+ "BLACK":0,"CHATACO":0,"MANOMAX":0,
+ "DEUSA":0,"Babi":0,"Buxexa":0,"GS":0,
+ "Freitas":0,"Kroonos":0,"Piuzinho":0,
+ "Crusher Fooxi":0,"Voltan":0,"JapaBKR":0,
+ "Syaz":0,"B4 Yago":0,"Belgas TV":0,
+ "Ingredy Barbi":0,"Mob":0,"Gorila":0,
+ "Minha própria sensi":0
 };
 
-let ultimaSensi="";
-
 function numero(min,max){
-
-return Math.floor(
-Math.random()*(max-min+1)
-)+min;
-
+ return Math.floor(Math.random()*(max-min+1))+min;
 }
-
-
-// GERADOR
 
 function gerar(){
+ const marca=document.getElementById("marca").value;
+ const modelo=document.getElementById("modelo").value.trim();
+ const jogador=document.getElementById("jogador").value;
+ const tipo=document.getElementById("tipo").value;
 
-let marca=document.getElementById("marca").value;
+ if(!marca){alert("Escolha a marca do celular!");return;}
+ if(!modelo){alert("Digite o modelo do celular!");return;}
 
-let modelo=document.getElementById("modelo").value.trim();
+ let ajuste=0;
+ if(marca==="iPhone") ajuste=-2;
+ if(marca==="Samsung") ajuste=1;
+ if(marca==="Motorola") ajuste=-1;
+ if(marca==="Xiaomi" || marca==="POCO") ajuste=2;
+ if(marca==="Redmi" || marca==="Realme") ajuste=1;
+ if(marca==="Infinix" || marca==="Tecno") ajuste=1;
 
-let jogador=document.getElementById("jogador").value;
+ const nomes=[
+  "Geral","Ponto Vermelho","Mira 2x",
+  "Mira 4x","Mira AWM","Olhadinha"
+ ];
 
-let tipo=document.getElementById("tipo").value;
+ const valores=faixas[tipo].map(f=>
+  Math.max(0,Math.min(200,numero(f[0],f[1])+ajuste))
+ );
 
-if(!marca){
-alert("Escolha a marca do celular!");
-return;
+ let tentativa=0;
+ while(valores.join(",")===ultimaSensi && tentativa<10){
+  faixas[tipo].forEach((f,i)=>{
+   valores[i]=Math.max(0,Math.min(200,numero(f[0],f[1])+ajuste));
+  });
+  tentativa++;
+ }
+
+ ultimaSensi=valores.join(",");
+
+ let html="";
+ nomes.forEach((nome,i)=>{
+  html+=`
+   <div class="resultado">
+    <span>${nome}</span>
+    <span class="valor">${valores[i]}</span>
+   </div>`;
+ });
+
+ document.getElementById("resultados").innerHTML=html;
+ document.getElementById("mensagem").innerText=
+  "Celular: "+marca+" "+modelo+
+  " | Jogador: "+jogador+
+  " | Tipo: "+tipo.toUpperCase()+
+  " | FÚRIAS SENSI";
 }
-
-if(!modelo){
-alert("Digite o modelo do celular!");
-return;
-}
-
-let faixasSelecionadas=faixas[tipo];
-
-let perfil=jogadores[jogador] ?? 0;
-
-let ajuste=0;
-
-if(marca==="iPhone") ajuste=-3;
-if(marca==="Samsung") ajuste=1;
-if(marca==="Motorola") ajuste=-2;
-
-if(marca==="Xiaomi" || marca==="POCO") ajuste=3;
-
-if(marca==="Redmi") ajuste=2;
-if(marca==="Realme") ajuste=2;
-
-if(marca==="Infinix" || marca==="Tecno") ajuste=2;
-
-
-// NOMES
-
-let nomes=[
-"Geral",
-"Ponto Vermelho",
-"Mira 2x",
-"Mira 4x",
-"Mira AWM",
-"Olhadinha"
-];
-
-
-// VALORES
-
-function criarValores(){
-
-return faixasSelecionadas.map((f,i)=>{
-
-let influencia=numero(-3,3)+ajuste+perfil-3;
-
-let valor=numero(f[0],f[1])+influencia;
-
-return Math.max(0,Math.min(200,valor));
-
-});
-
-}
-
-let valores=criarValores();
-
-let tentativa=0;
-
-while(valores.join(",")===ultimaSensi && tentativa<10){
-
-valores=criarValores();
-
-tentativa++;
-
-}
-
-ultimaSensi=valores.join(",");
-
-
-// MOSTRAR RESULTADOS
-
-let html="";
-
-for(let i=0;i<nomes.length;i++){
-
-html+=`
-<div class="resultado">
-<span>${nomes[i]}</span>
-<span class="valor">${valores[i]}</span>
-</div>
-`;
-
-}
-
-document.getElementById("resultados").innerHTML=html;
-
-document.getElementById("mensagem").innerText=
-"Celular: "+marca+" "+modelo+
-" | Jogador: "+jogador+
-" | Tipo: "+tipo.toUpperCase()+
-" | FÚRIAS SENSI";
-
-}
-
-
-// COPIAR SENSIBILIDADE
 
 function copiar(){
-
-if(ultimaSensi===""){
-alert("Gere uma sensibilidade primeiro!");
-return;
+ if(!ultimaSensi){
+  alert("Gere uma sensibilidade primeiro!");
+  return;
+ }
+ let texto="🔥 FÚRIAS SENSI 🔥\n\n";
+ document.querySelectorAll(".resultado").forEach(item=>{
+  texto+=item.children[0].innerText+": "+
+  item.children[1].innerText+"\n";
+ });
+ copiarTexto(texto,"✅ SENSIBILIDADE COPIADA!");
 }
-
-let texto="🔥 FÚRIAS SENSI 🔥\n\n";
-
-document.querySelectorAll(".resultado").forEach(item=>{
-
-texto+=item.children[0].innerText+
-": "+item.children[1].innerText+"\n";
-
-});
-
-if(navigator.clipboard && window.isSecureContext){
-
-navigator.clipboard.writeText(texto)
-.then(()=>{
-alert("✅ SENSIBILIDADE COPIADA!");
-})
-.catch(()=>{
-copiarAlternativo(texto);
-});
-
-}else{
-
-copiarAlternativo(texto);
-
-}
-
-}
-
-function copiarAlternativo(texto){
-
-let campo=document.createElement("textarea");
-
-campo.value=texto;
-
-document.body.appendChild(campo);
-
-campo.select();
-
-document.execCommand("copy");
-
-campo.remove();
-
-alert("✅ SENSIBILIDADE COPIADA!");
-
-}
-
 </script>
-
 </body>
 </html>
+
