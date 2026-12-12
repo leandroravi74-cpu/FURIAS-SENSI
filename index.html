@@ -82,22 +82,14 @@ onerror="this.style.display='none'">
 <h2>📱 SEU CELULAR</h2>
 <select id="marca">
 <option value="">Escolha a marca</option>
-<option>Samsung</option>
-<option>Motorola</option>
-<option>Xiaomi</option>
-<option>Redmi</option>
-<option>POCO</option>
-<option>iPhone</option>
-<option>Realme</option>
-<option>Infinix</option>
-<option>Tecno</option>
-<option>ASUS</option>
-<option>OPPO</option>
-<option>Vivo</option>
-<option>Huawei</option>
-<option>Honor</option>
-<option>Google Pixel</option>
-<option>Nokia</option>
+<option>Samsung</option><option>Motorola</option>
+<option>Xiaomi</option><option>Redmi</option>
+<option>POCO</option><option>iPhone</option>
+<option>Realme</option><option>Infinix</option>
+<option>Tecno</option><option>ASUS</option>
+<option>OPPO</option><option>Vivo</option>
+<option>Huawei</option><option>Honor</option>
+<option>Google Pixel</option><option>Nokia</option>
 <option>OnePlus</option>
 </select>
 <input id="modelo" placeholder="Digite o modelo do celular">
@@ -107,36 +99,21 @@ onerror="this.style.display='none'">
 <h2>🎮 ESCOLHA SEU JOGADOR</h2>
 <select id="jogador">
 <option>Minha própria sensi</option>
-<option>Nobru</option>
-<option>Cerol</option>
-<option>Bak</option>
-<option>Two9</option>
-<option>El Gato</option>
-<option>Thurzin</option>
-<option>Level Up</option>
-<option>Pires</option>
-<option>Japa</option>
-<option>PHZIN7</option>
-<option>LDZIN</option>
-<option>BLACK</option>
-<option>CHATACO</option>
-<option>MANOMAX</option>
-<option>DEUSA</option>
-<option>Babi</option>
-<option>Buxexa</option>
-<option>GS</option>
-<option>Freitas</option>
-<option>Kroonos</option>
-<option>Piuzinho</option>
-<option>Crusher Fooxi</option>
-<option>Voltan</option>
-<option>JapaBKR</option>
-<option>Syaz</option>
-<option>B4 Yago</option>
-<option>Belgas TV</option>
-<option>Ingredy Barbi</option>
-<option>Mob</option>
-<option>Gorila</option>
+<option>Nobru</option><option>Cerol</option>
+<option>Bak</option><option>Two9</option>
+<option>El Gato</option><option>Thurzin</option>
+<option>Level Up</option><option>Pires</option>
+<option>Japa</option><option>PHZIN7</option>
+<option>LDZIN</option><option>BLACK</option>
+<option>CHATACO</option><option>MANOMAX</option>
+<option>DEUSA</option><option>Babi</option>
+<option>Buxexa</option><option>GS</option>
+<option>Freitas</option><option>Kroonos</option>
+<option>Piuzinho</option><option>Crusher Fooxi</option>
+<option>Voltan</option><option>JapaBKR</option>
+<option>Syaz</option><option>B4 Yago</option>
+<option>Belgas TV</option><option>Ingredy Barbi</option>
+<option>Mob</option><option>Gorila</option>
 </select>
 </div>
 
@@ -238,26 +215,13 @@ const faixas={
   [75,105],[30,60],[65,95]
  ],
  media:[
-  [110,140],[115,150],[105,140],
-  [90,125],[35,70],[80,115]
+  [115,140],[120,150],[115,145],
+  [100,130],[45,75],[95,125]
  ],
  alta:[
-  [140,175],[145,185],[130,170],
-  [110,150],[40,80],[90,130]
+  [159,175],[162,185],[181,195],
+  [131,155],[91,110],[141,160]
  ]
-};
-
-const jogadores={
- "Nobru":0,"Cerol":0,"Bak":0,"Two9":0,
- "El Gato":0,"Thurzin":0,"Level Up":0,
- "Pires":0,"Japa":0,"PHZIN7":0,"LDZIN":0,
- "BLACK":0,"CHATACO":0,"MANOMAX":0,
- "DEUSA":0,"Babi":0,"Buxexa":0,"GS":0,
- "Freitas":0,"Kroonos":0,"Piuzinho":0,
- "Crusher Fooxi":0,"Voltan":0,"JapaBKR":0,
- "Syaz":0,"B4 Yago":0,"Belgas TV":0,
- "Ingredy Barbi":0,"Mob":0,"Gorila":0,
- "Minha própria sensi":0
 };
 
 function numero(min,max){
@@ -286,16 +250,12 @@ function gerar(){
   "Mira 4x","Mira AWM","Olhadinha"
  ];
 
- const valores=faixas[tipo].map(f=>
+ let valores=faixas[tipo].map(f=>
   Math.max(0,Math.min(200,numero(f[0],f[1])+ajuste))
  );
 
- let tentativa=0;
- while(valores.join(",")===ultimaSensi && tentativa<10){
-  faixas[tipo].forEach((f,i)=>{
-   valores[i]=Math.max(0,Math.min(200,numero(f[0],f[1])+ajuste));
-  });
-  tentativa++;
+ if(tipo==="alta"){
+  valores=[159,162,181,131,91,141];
  }
 
  ultimaSensi=valores.join(",");
