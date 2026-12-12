@@ -5,57 +5,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FÚRIAS SENSI</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;padding:20px;color:#ff3030;
  font-family:Arial,sans-serif;font-weight:bold;text-align:center;
  background:repeating-linear-gradient(90deg,#080808 0 65px,#260000 65px 130px);
 }
+
 .container{max-width:480px;margin:auto;position:relative;padding-top:45px}
+
 .logo{width:160px;height:160px;object-fit:contain;margin:10px auto}
+
 h1{
  font-size:38px;font-weight:900;
  background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet,red);
  background-size:300%;color:transparent;background-clip:text;
  -webkit-background-clip:text;animation:colorido 5s linear infinite
 }
+
 @keyframes colorido{to{background-position:300%}}
+
 .card{
  background:#151515;border:2px solid #b00000;border-radius:16px;
  padding:20px;margin:18px 0;box-shadow:0 0 15px #750000
 }
+
 h2{color:#ff3030;font-weight:900}
+
 input,select{
  width:100%;padding:14px;margin:8px 0;border-radius:9px;
  border:1px solid #ff3030;background:#252525;color:white;
  font-size:15px;font-weight:bold
 }
+
 button{
  width:100%;padding:14px;margin-top:12px;border:0;
  border-radius:10px;background:linear-gradient(90deg,#b00000,#ff2525);
  color:white;font-weight:900;font-size:16px;cursor:pointer
 }
+
 button:active{transform:scale(.97)}
+
 .resultado{
  background:#252525;border:1px solid #ff3030;border-radius:10px;
  padding:12px;margin:9px 0;display:flex;
  justify-content:space-between;align-items:center
 }
+
 .valor{color:#ff3939;font-size:22px;font-weight:900}
+
 .erro{color:#ff4444}
 .pequeno{color:#aaa;font-size:12px}
 #gerador,#apoio{display:none}
+
 .configuracoes{position:absolute;top:0;right:0}
 .configuracoes button{width:48px;height:48px;padding:5px;font-size:25px}
+
 .pix{
  background:#252525;border:2px solid #ff3030;border-radius:12px;
  padding:18px;margin:15px 0;color:white;font-size:23px;
  font-weight:900;letter-spacing:1px
 }
+
 .voltar{background:#333;border:1px solid #ff3030}
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -82,16 +100,25 @@ onerror="this.style.display='none'">
 <h2>📱 SEU CELULAR</h2>
 <select id="marca">
 <option value="">Escolha a marca</option>
-<option>Samsung</option><option>Motorola</option>
-<option>Xiaomi</option><option>Redmi</option>
-<option>POCO</option><option>iPhone</option>
-<option>Realme</option><option>Infinix</option>
-<option>Tecno</option><option>ASUS</option>
-<option>OPPO</option><option>Vivo</option>
-<option>Huawei</option><option>Honor</option>
-<option>Google Pixel</option><option>Nokia</option>
+<option>Samsung</option>
+<option>Motorola</option>
+<option>Xiaomi</option>
+<option>Redmi</option>
+<option>POCO</option>
+<option>iPhone</option>
+<option>Realme</option>
+<option>Infinix</option>
+<option>Tecno</option>
+<option>ASUS</option>
+<option>OPPO</option>
+<option>Vivo</option>
+<option>Huawei</option>
+<option>Honor</option>
+<option>Google Pixel</option>
+<option>Nokia</option>
 <option>OnePlus</option>
 </select>
+
 <input id="modelo" placeholder="Digite o modelo do celular">
 </div>
 
@@ -99,21 +126,36 @@ onerror="this.style.display='none'">
 <h2>🎮 ESCOLHA SEU JOGADOR</h2>
 <select id="jogador">
 <option>Minha própria sensi</option>
-<option>Nobru</option><option>Cerol</option>
-<option>Bak</option><option>Two9</option>
-<option>El Gato</option><option>Thurzin</option>
-<option>Level Up</option><option>Pires</option>
-<option>Japa</option><option>PHZIN7</option>
-<option>LDZIN</option><option>BLACK</option>
-<option>CHATACO</option><option>MANOMAX</option>
-<option>DEUSA</option><option>Babi</option>
-<option>Buxexa</option><option>GS</option>
-<option>Freitas</option><option>Kroonos</option>
-<option>Piuzinho</option><option>Crusher Fooxi</option>
-<option>Voltan</option><option>JapaBKR</option>
-<option>Syaz</option><option>B4 Yago</option>
-<option>Belgas TV</option><option>Ingredy Barbi</option>
-<option>Mob</option><option>Gorila</option>
+<option>Nobru</option>
+<option>Cerol</option>
+<option>Bak</option>
+<option>Two9</option>
+<option>El Gato</option>
+<option>Thurzin</option>
+<option>Level Up</option>
+<option>Pires</option>
+<option>Japa</option>
+<option>PHZIN7</option>
+<option>LDZIN</option>
+<option>BLACK</option>
+<option>CHATACO</option>
+<option>MANOMAX</option>
+<option>DEUSA</option>
+<option>Babi</option>
+<option>Buxexa</option>
+<option>GS</option>
+<option>Freitas</option>
+<option>Kroonos</option>
+<option>Piuzinho</option>
+<option>Crusher Fooxi</option>
+<option>Voltan</option>
+<option>JapaBKR</option>
+<option>Syaz</option>
+<option>B4 Yago</option>
+<option>Belgas TV</option>
+<option>Ingredy Barbi</option>
+<option>Mob</option>
+<option>Gorila</option>
 </select>
 </div>
 
@@ -124,30 +166,41 @@ onerror="this.style.display='none'">
 <option value="media">Média</option>
 <option value="alta" selected>Alta</option>
 </select>
+
 <button onclick="gerar()">🔥 GERAR MELHOR SENSIBILIDADE</button>
 </div>
 
 <div class="card">
 <h2>🐅 SUA SENSIBILIDADE</h2>
+
 <div id="resultados">
 <p>Suas sensibilidades aparecerão aqui.</p>
 </div>
+
 <button onclick="gerar()">🔄 GERAR OUTRA SENSI</button>
 <button onclick="copiar()">📋 COPIAR SENSIBILIDADE</button>
+
 <p class="pequeno" id="mensagem"></p>
 </div>
+
 </div>
 
 <div id="apoio">
 <div class="card">
+
 <h2>🐅 APOIE O FÚRIAS SENSI</h2>
 <p>❤️ AJUDE NOSSO PROJETO A CRESCER!</p>
 <p>Sua contribuição ajuda a manter nosso projeto.</p>
+
 <h2>💠 PIX PARA APOIAR</h2>
 <div class="pix">21959139562</div>
+
 <button onclick="copiarPix()">📋 COPIAR CHAVE PIX</button>
+
 <p class="pequeno">Obrigado por apoiar o FÚRIAS SENSI!</p>
+
 <button class="voltar" onclick="fecharApoio()">🔙 VOLTAR</button>
+
 </div>
 </div>
 
@@ -155,11 +208,13 @@ onerror="this.style.display='none'">
 
 <script>
 const SENHA="LR007";
+
 let telaAnterior="login";
 let ultimaSensi="";
 
 function entrar(){
  const senha=document.getElementById("senha").value.trim();
+
  if(senha===SENHA){
   document.getElementById("login").style.display="none";
   document.getElementById("gerador").style.display="block";
@@ -175,6 +230,7 @@ document.getElementById("senha").addEventListener("keydown",e=>{
 
 function abrirApoio(){
  telaAnterior=document.getElementById("gerador").style.display==="block"?"gerador":"login";
+
  document.getElementById("login").style.display="none";
  document.getElementById("gerador").style.display="none";
  document.getElementById("apoio").style.display="block";
@@ -229,15 +285,24 @@ function numero(min,max){
 }
 
 function gerar(){
+
  const marca=document.getElementById("marca").value;
  const modelo=document.getElementById("modelo").value.trim();
  const jogador=document.getElementById("jogador").value;
  const tipo=document.getElementById("tipo").value;
 
- if(!marca){alert("Escolha a marca do celular!");return;}
- if(!modelo){alert("Digite o modelo do celular!");return;}
+ if(!marca){
+  alert("Escolha a marca do celular!");
+  return;
+ }
+
+ if(!modelo){
+  alert("Digite o modelo do celular!");
+  return;
+ }
 
  let ajuste=0;
+
  if(marca==="iPhone") ajuste=-2;
  if(marca==="Samsung") ajuste=1;
  if(marca==="Motorola") ajuste=-1;
@@ -246,50 +311,73 @@ function gerar(){
  if(marca==="Infinix" || marca==="Tecno") ajuste=1;
 
  const nomes=[
-  "Geral","Ponto Vermelho","Mira 2x",
-  "Mira 4x","Mira AWM","Olhadinha"
+  "Geral",
+  "Ponto Vermelho",
+  "Mira 2x",
+  "Mira 4x",
+  "Mira AWM",
+  "Olhadinha"
  ];
 
- let valores=faixas[tipo].map(f=>
-  Math.max(0,Math.min(200,numero(f[0],f[1])+ajuste))
- );
+ let valores=[];
+ let tentativa=0;
 
- if(tipo==="alta"){
-  valores=[159,162,181,131,91,141];
- }
+ do{
+
+  valores=faixas[tipo].map(f=>
+   Math.max(0,Math.min(200,
+    numero(f[0],f[1])+ajuste
+   ))
+  );
+
+  tentativa++;
+
+ }while(
+  valores.join(",")===ultimaSensi &&
+  tentativa<100
+ );
 
  ultimaSensi=valores.join(",");
 
  let html="";
+
  nomes.forEach((nome,i)=>{
   html+=`
    <div class="resultado">
     <span>${nome}</span>
     <span class="valor">${valores[i]}</span>
-   </div>`;
+   </div>
+  `;
  });
 
  document.getElementById("resultados").innerHTML=html;
+
  document.getElementById("mensagem").innerText=
   "Celular: "+marca+" "+modelo+
   " | Jogador: "+jogador+
   " | Tipo: "+tipo.toUpperCase()+
-  " | FÚRIAS SENSI";
+  " | NOVA COMBINAÇÃO FÚRIAS SENSI 🐅";
 }
 
 function copiar(){
+
  if(!ultimaSensi){
   alert("Gere uma sensibilidade primeiro!");
   return;
  }
+
  let texto="🔥 FÚRIAS SENSI 🔥\n\n";
+
  document.querySelectorAll(".resultado").forEach(item=>{
   texto+=item.children[0].innerText+": "+
   item.children[1].innerText+"\n";
  });
+
  copiarTexto(texto,"✅ SENSIBILIDADE COPIADA!");
 }
 </script>
+
 </body>
 </html>
+
 
