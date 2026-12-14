@@ -9,122 +9,55 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- padding:16px;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
- background:repeating-linear-gradient(
-  90deg,#080010 0 55px,#19002c 55px 110px
- );
+ margin:0;padding:16px;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ background:repeating-linear-gradient(90deg,#080010 0 55px,#19002c 55px 110px);
 }
-
 .container{
- max-width:520px;
- margin:20px auto;
- background:#11001d;
- padding:20px;
- border:2px solid #a020f0;
- border-radius:18px;
- box-shadow:0 0 20px #8500ff;
+ max-width:520px;margin:20px auto;background:#11001d;
+ padding:20px;border:2px solid #a020f0;
+ border-radius:18px;box-shadow:0 0 20px #8500ff;
 }
-
-h1{
- color:#d580ff;
- text-shadow:0 0 12px #a000ff;
-}
-
+h1{color:#d580ff;text-shadow:0 0 12px #a000ff}
 h2,h3{color:#c65cff}
-
 .fluxo{
- color:#e0a0ff;
- font-size:23px;
- font-weight:900;
- letter-spacing:9px;
- text-shadow:0 0 8px #a000ff,0 0 20px #8b00ff;
+ color:#e0a0ff;font-size:23px;font-weight:900;
+ letter-spacing:9px;text-shadow:0 0 8px #a000ff,0 0 20px #8b00ff;
  margin-top:-5px;
 }
-
 input,select,button{
- width:100%;
- padding:13px;
- margin:7px 0;
- border-radius:9px;
- border:1px solid #a020f0;
- background:#26003d;
- color:white;
- font-size:15px;
+ width:100%;padding:13px;margin:7px 0;
+ border-radius:9px;border:1px solid #a020f0;
+ background:#26003d;color:white;font-size:15px;
 }
-
 button{
  background:linear-gradient(90deg,#6200a8,#a000ff,#6200a8);
- font-weight:bold;
- cursor:pointer;
- box-shadow:0 0 10px #7800c8;
+ font-weight:bold;cursor:pointer;box-shadow:0 0 10px #7800c8;
 }
-
 button:active{transform:scale(.98)}
-
 .resultado{
- background:#210033;
- padding:15px;
- border-radius:12px;
- margin-top:18px;
- border:2px solid #bd45ff;
+ background:#210033;padding:15px;border-radius:12px;
+ margin-top:18px;border:2px solid #bd45ff;
  box-shadow:0 0 12px #8500ff;
 }
-
 .valor{
- color:#e0a0ff;
- font-size:22px;
- font-weight:bold;
+ color:#e0a0ff;font-size:22px;font-weight:bold;
  text-shadow:0 0 8px #a000ff;
 }
-
 .item{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:11px;
- margin:7px 0;
- background:#32004d;
- border-radius:8px;
- text-align:left;
- border:1px solid #8d20c9;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:11px;margin:7px 0;background:#32004d;
+ border-radius:8px;text-align:left;border:1px solid #8d20c9;
 }
-
 .pequeno{font-size:12px;color:#c8a3dc}
-
-.linha{
- border:0;
- border-top:1px solid #9b30d0;
- margin:18px 0;
-}
-
+.linha{border:0;border-top:1px solid #9b30d0;margin:18px 0}
 .escondido{display:none}
-
 .config{
- background:#200032;
- border:1px solid #a020f0;
- padding:12px;
- border-radius:10px;
- margin-top:12px;
+ background:#200032;border:1px solid #a020f0;
+ padding:12px;border-radius:10px;margin-top:12px;
 }
-
-label{
- display:block;
- text-align:left;
- margin-top:12px;
- color:#d580ff;
-}
-
-input[type=range]{
- padding:0;
- accent-color:#b000ff;
-}
-
+label{display:block;text-align:left;margin-top:12px;color:#d580ff}
 </style>
 </head>
 
@@ -209,21 +142,15 @@ input[type=range]{
  </select>
 
  <label>🔥 TIPO DE SENSIBILIDADE</label>
- <select id="perfil" onchange="mostrarPersonalizado()">
+ <select id="perfil">
   <option value="capa">CAPA RÁPIDA</option>
   <option value="equilibrada">ALTA EQUILIBRADA</option>
   <option value="agressiva">ALTA AGRESSIVA</option>
   <option value="precisao">ALTA PRECISÃO</option>
-  <option value="controle">CONTROLE</option>
-  <option value="maxima">MÁXIMA</option>
-  <option value="estavel">ESTABILIDADE PRO</option>
-  <option value="personalizada">PERSONALIZADA</option>
+  <option value="alta">SENSI ALTA</option>
+  <option value="media">SENSI MÉDIA</option>
+  <option value="baixa">SENSI BAIXA</option>
  </select>
-
- <div id="personalizado" class="config escondido">
-  <h3>PERSONALIZAR SENSIBILIDADE</h3>
-  <div id="sliders"></div>
- </div>
 
  <button onclick="gerar()">⚡ GERAR MELHOR SENSI</button>
  <button onclick="gerar()">🔄 GERAR OUTRA SENSI</button>
@@ -239,7 +166,7 @@ input[type=range]{
   <div id="historico">Nenhuma sensibilidade gerada.</div>
  </div>
 
- <p class="pequeno">FÚRIAS SENSI • VERSÃO MAX</p>
+ <p class="pequeno">FÚRIAS SENSI • VERSÃO FLUXO</p>
  <div class="fluxo">FLUXO</div>
 </div>
 
@@ -254,7 +181,6 @@ input[type=range]{
 </div>
 
 <script>
-
 const senhaCorreta="LR007";
 
 const nomes=[
@@ -267,9 +193,9 @@ const perfis={
  equilibrada:[180,170,160,145,75,155],
  agressiva:[195,190,180,165,90,185],
  precisao:[170,160,150,135,65,145],
- controle:[155,145,135,120,55,130],
- maxima:[200,195,190,180,100,195],
- estavel:[175,165,155,140,70,150]
+ alta:[190,185,175,160,85,180],
+ media:[155,150,140,125,65,135],
+ baixa:[120,115,105,95,50,110]
 };
 
 let ultimaSensi=[];
@@ -294,34 +220,6 @@ function voltar(){
  document.getElementById("principal").classList.remove("escondido");
 }
 
-function criarSliders(){
- const area=document.getElementById("sliders");
- area.innerHTML="";
- nomes.forEach((nome,i)=>{
-  const div=document.createElement("div");
-  div.innerHTML=`
-   <label>${nome}: <span id="numero${i}">180</span></label>
-   <input type="range" min="0" max="200" value="180"
-   id="slider${i}" oninput="atualizarSlider(${i})">
-  `;
-  area.appendChild(div);
- });
-}
-
-function atualizarSlider(i){
- document.getElementById("numero"+i).textContent=
- document.getElementById("slider"+i).value;
-}
-
-function mostrarPersonalizado(){
- document.getElementById("personalizado").classList.toggle(
-  "escondido",
-  document.getElementById("perfil").value!=="personalizada"
- );
-}
-
-criarSliders();
-
 function limitar(v){
  return Math.max(0,Math.min(200,Math.round(v)));
 }
@@ -329,32 +227,22 @@ function limitar(v){
 function ajusteDispositivo(){
  const marca=document.getElementById("marca").value;
  const ajustes={
-  Samsung:0,Motorola:-2,Xiaomi:2,Redmi:2,
-  POCO:3,iPhone:-3,Realme:1,Infinix:1,
-  Tecno:0,ASUS:-1,OPPO:0,Vivo:0,
-  Huawei:-1,Honor:0,"Google Pixel":-2,
-  Nokia:-2,OnePlus:1
+ Samsung:0,Motorola:-2,Xiaomi:2,Redmi:2,
+ POCO:3,iPhone:-3,Realme:1,Infinix:1,
+ Tecno:0,ASUS:-1,OPPO:0,Vivo:0,
+ Huawei:-1,Honor:0,"Google Pixel":-2,
+ Nokia:-2,OnePlus:1
  };
  return ajustes[marca]||0;
 }
 
 function gerar(){
  const perfil=document.getElementById("perfil").value;
- let base;
+ const base=[...perfis[perfil]];
+ const ajuste=ajusteDispositivo();
 
- if(perfil==="personalizada"){
-  base=nomes.map((_,i)=>
-   Number(document.getElementById("slider"+i).value)
-  );
- }else{
-  base=[...perfis[perfil]];
- }
-
- const ajuste=perfil==="personalizada"?0:ajusteDispositivo();
-
- ultimaSensi=base.map((valor,i)=>{
-  const variacao=perfil==="personalizada"?0:
-   Math.floor(Math.random()*5)-2;
+ ultimaSensi=base.map(valor=>{
+  const variacao=Math.floor(Math.random()*5)-2;
   return limitar(valor+ajuste+variacao);
  });
 
@@ -455,11 +343,11 @@ function salvarHistorico(valores){
   area.appendChild(div);
  });
 }
-
 </script>
 
 </body>
 </html>
+
 
 
 
