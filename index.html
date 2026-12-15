@@ -8,13 +8,7 @@
 <title>FÚRIAS SENSI FLUXO</title>
 
 <style>
-*{box-sizing:border-box}.logo {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 15px;
-}
+*{box-sizing:border-box}
 body{
  margin:0;padding:16px;color:white;
  font-family:Arial,sans-serif;text-align:center;
@@ -69,10 +63,6 @@ label{display:block;text-align:left;margin-top:12px;color:#d580ff}
 
 <body>
 
-<img src="furia-logo.png" alt="Fúrias Sensi 007" class="logo">
-
-<h1>FÚRIAS SENSI</h1>
-
 <div class="container" id="login">
  <h1>🐯 FÚRIAS SENSI</h1>
  <div class="fluxo">FLUXO</div>
@@ -94,61 +84,38 @@ label{display:block;text-align:left;margin-top:12px;color:#d580ff}
 
  <label>📱 MARCA DO CELULAR</label>
  <select id="marca">
-  <option>Samsung</option>
-  <option>Motorola</option>
-  <option>Xiaomi</option>
-  <option>Redmi</option>
-  <option>POCO</option>
-  <option>iPhone</option>
-  <option>Realme</option>
-  <option>Infinix</option>
-  <option>Tecno</option>
-  <option>ASUS</option>
-  <option>OPPO</option>
-  <option>Vivo</option>
-  <option>Huawei</option>
-  <option>Honor</option>
-  <option>Google Pixel</option>
-  <option>Nokia</option>
+  <option>Samsung</option><option>Motorola</option>
+  <option>Xiaomi</option><option>Redmi</option>
+  <option>POCO</option><option>iPhone</option>
+  <option>Realme</option><option>Infinix</option>
+  <option>Tecno</option><option>ASUS</option>
+  <option>OPPO</option><option>Vivo</option>
+  <option>Huawei</option><option>Honor</option>
+  <option>Google Pixel</option><option>Nokia</option>
   <option>OnePlus</option>
  </select>
 
  <label>📲 MODELO DO CELULAR</label>
- <input id="modelo" placeholder="Ex: Galaxy A15">
+ <input id="modelo" placeholder="Ex: POCO X6 Pro">
 
  <label>🎮 JOGADOR</label>
  <select id="jogador">
   <option>Minha própria sensi</option>
-  <option>Nobru</option>
-  <option>Cerol</option>
-  <option>Bak</option>
-  <option>Two9</option>
-  <option>El Gato</option>
-  <option>Thurzin</option>
-  <option>Level Up</option>
-  <option>Pires</option>
-  <option>Japa</option>
-  <option>PHZIN7</option>
-  <option>LDZIN</option>
-  <option>BLACK</option>
-  <option>CHATACO</option>
-  <option>MANOMAX</option>
-  <option>DEUSA</option>
-  <option>Babi</option>
-  <option>Buxexa</option>
-  <option>GS</option>
-  <option>Freitas</option>
-  <option>Kroonos</option>
-  <option>Piuzinho</option>
-  <option>Crusher Fooxi</option>
-  <option>Voltan</option>
-  <option>JapaBKR</option>
-  <option>Syaz</option>
-  <option>B4 Yago</option>
-  <option>Belgas TV</option>
-  <option>Ingredy Barbi</option>
-  <option>Mob</option>
-  <option>Gorila</option>
+  <option>Nobru</option><option>Cerol</option>
+  <option>Bak</option><option>Two9</option>
+  <option>El Gato</option><option>Thurzin</option>
+  <option>Level Up</option><option>Pires</option>
+  <option>Japa</option><option>PHZIN7</option>
+  <option>LDZIN</option><option>BLACK</option>
+  <option>CHATACO</option><option>MANOMAX</option>
+  <option>DEUSA</option><option>Babi</option>
+  <option>Buxexa</option><option>GS</option>
+  <option>Freitas</option><option>Kroonos</option>
+  <option>Piuzinho</option><option>Crusher Fooxi</option>
+  <option>Voltan</option><option>JapaBKR</option>
+  <option>Syaz</option><option>B4 Yago</option>
+  <option>Belgas TV</option><option>Ingredy Barbi</option>
+  <option>Mob</option><option>Gorila</option>
  </select>
 
  <label>🔥 TIPO DE SENSIBILIDADE</label>
@@ -199,13 +166,13 @@ const nomes=[
 ];
 
 const perfis={
- capa:[190,185,175,160,85,180],
- equilibrada:[180,170,160,145,75,155],
- agressiva:[195,190,180,165,90,185],
- precisao:[170,160,150,135,65,145],
- alta:[190,185,175,160,85,180],
- media:[155,150,140,125,65,135],
- baixa:[120,115,105,95,50,110]
+ capa:[194,188,179,163,88,183],
+ equilibrada:[186,179,166,151,79,164],
+ agressiva:[198,193,184,169,94,190],
+ precisao:[178,169,157,143,72,151],
+ alta:[192,186,174,159,84,178],
+ media:[158,153,143,130,66,140],
+ baixa:[128,123,113,101,54,116]
 };
 
 let ultimaSensi=[];
@@ -236,26 +203,50 @@ function limitar(v){
 
 function ajusteDispositivo(){
  const marca=document.getElementById("marca").value;
- const ajustes={
- Samsung:0,Motorola:-2,Xiaomi:2,Redmi:2,
- POCO:3,iPhone:-3,Realme:1,Infinix:1,
- Tecno:0,ASUS:-1,OPPO:0,Vivo:0,
- Huawei:-1,Honor:0,"Google Pixel":-2,
- Nokia:-2,OnePlus:1
- };
- return ajustes[marca]||0;
+ const modelo=document.getElementById("modelo").value.toLowerCase();
+
+ let ajuste=0;
+ if(marca==="iPhone")ajuste=-2;
+ if(marca==="POCO"||marca==="Xiaomi")ajuste=1;
+ if(/ultra|pro|max|gt|gaming/.test(modelo))ajuste+=1;
+ if(/lite|core|go|a0[1-5]\b/.test(modelo))ajuste-=2;
+
+ return ajuste;
+}
+
+function aleatorio(min,max){
+ return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarUma(base,ajuste){
+ return base.map((valor,i)=>{
+  let variacao=aleatorio(-4,4);
+  if(i===2||i===3)variacao=aleatorio(-5,5);
+  if(i===4)variacao=aleatorio(-3,3);
+  return limitar(valor+ajuste+variacao);
+ });
+}
+
+function repetida(nova){
+ return historico.some(item=>
+  item.every((valor,i)=>valor===nova[i])
+ );
 }
 
 function gerar(){
  const perfil=document.getElementById("perfil").value;
- const base=[...perfis[perfil]];
+ const base=perfis[perfil];
  const ajuste=ajusteDispositivo();
 
- ultimaSensi=base.map(valor=>{
-  const variacao=Math.floor(Math.random()*5)-2;
-  return limitar(valor+ajuste+variacao);
- });
+ let nova;
+ let tentativas=0;
 
+ do{
+  nova=gerarUma(base,ajuste);
+  tentativas++;
+ }while(repetida(nova)&&tentativas<100);
+
+ ultimaSensi=nova;
  mostrarResultado(ultimaSensi);
  salvarHistorico(ultimaSensi);
 }
@@ -306,8 +297,58 @@ function copiarPix(){
 }
 
 function copiarTexto(texto,mensagem){
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeT
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(texto)
+   .then(()=>alert(mensagem))
+   .catch(()=>copiaAlternativa(texto,mensagem));
+ }else{
+  copiaAlternativa(texto,mensagem);
+ }
+}
+
+function copiaAlternativa(texto,mensagem){
+ const campo=document.createElement("textarea");
+ campo.value=texto;
+ document.body.appendChild(campo);
+ campo.select();
+ try{
+  document.execCommand("copy");
+  alert(mensagem);
+ }catch(e){
+  alert("Não foi possível copiar automaticamente.");
+ }
+ campo.remove();
+}
+
+function salvarHistorico(valores){
+ historico.unshift([...valores]);
+ historico=historico.slice(0,5);
+
+ const area=document.getElementById("historico");
+ area.innerHTML="";
+
+ historico.forEach((item,i)=>{
+  const div=document.createElement("div");
+  div.className="config";
+
+  const titulo=document.createElement("b");
+  titulo.textContent="Geração "+(i+1);
+  div.appendChild(titulo);
+
+  item.forEach((v,j)=>{
+   const linha=document.createElement("p");
+   linha.textContent=nomes[j]+": "+v;
+   div.appendChild(linha);
+  });
+
+  area.appendChild(div);
+ });
+}
+</script>
+
+</body>
+</html>
+
 
 
 
