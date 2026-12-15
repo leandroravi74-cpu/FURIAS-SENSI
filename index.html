@@ -307,56 +307,7 @@ function copiarPix(){
 
 function copiarTexto(texto,mensagem){
  if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(texto)
-   .then(()=>alert(mensagem))
-   .catch(()=>copiaAlternativa(texto,mensagem));
- }else{
-  copiaAlternativa(texto,mensagem);
- }
-}
-
-function copiaAlternativa(texto,mensagem){
- const campo=document.createElement("textarea");
- campo.value=texto;
- document.body.appendChild(campo);
- campo.select();
- try{
-  document.execCommand("copy");
-  alert(mensagem);
- }catch(e){
-  alert("Não foi possível copiar automaticamente.");
- }
- campo.remove();
-}
-
-function salvarHistorico(valores){
- historico.unshift([...valores]);
- historico=historico.slice(0,5);
-
- const area=document.getElementById("historico");
- area.innerHTML="";
-
- historico.forEach((item,i)=>{
-  const div=document.createElement("div");
-  div.className="config";
-
-  const titulo=document.createElement("b");
-  titulo.textContent="Geração "+(i+1);
-  div.appendChild(titulo);
-
-  item.forEach((v,j)=>{
-   const linha=document.createElement("p");
-   linha.textContent=nomes[j]+": "+v;
-   div.appendChild(linha);
-  });
-
-  area.appendChild(div);
- });
-}
-</script>
-
-</body>
-</html>
+  navigator.clipboard.writeT
 
 
 
