@@ -1,104 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#18002e">
-<title>FÚRIAS SENSI FLUXO 007</title>
+<meta name="theme-color" content="#061b0b">
+<title>FÚRIAS SENSI 007</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+ font-weight:900;
+}
 
 body{
- margin:0;padding:15px;color:white;
- font-family:Arial,sans-serif;text-align:center;
- background:repeating-linear-gradient(
-  90deg,#080010 0 55px,#19002c 55px 110px
- );
+ margin:0;
+ padding:15px;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ background:
+  repeating-linear-gradient(
+   90deg,#030904 0 55px,#092010 55px 110px
+  );
 }
 
 .container{
- max-width:540px;margin:20px auto;
- background:#11001d;padding:20px;
- border:2px solid #a020f0;border-radius:18px;
- box-shadow:0 0 20px #8500ff;
+ max-width:540px;
+ margin:20px auto;
+ padding:20px;
+ background:#07140b;
+ border:2px solid #19e653;
+ border-radius:18px;
+ box-shadow:0 0 22px #00b832;
+ position:relative;
+ overflow:hidden;
 }
 
-h1{color:#d580ff;text-shadow:0 0 12px #a000ff}
-h2,h3{color:#c65cff}
+#principal::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+  linear-gradient(
+   rgba(0,10,2,.65),
+   rgba(0,10,2,.80)
+  ),
+  url("1797390308365.png") center center / cover no-repeat;
+ opacity:1;
+ z-index:0;
+ pointer-events:none;
+}
 
-.fluxo{
- color:#e0a0ff;font-size:23px;font-weight:900;
- letter-spacing:9px;text-shadow:0 0 12px #a000ff;
- margin-top:-5px;
+#principal>*{
+ position:relative;
+ z-index:1;
+}
+
+h1{
+ color:#48ff75;
+ text-shadow:0 0 13px #00d83d;
+}
+
+h2,h3{
+ color:#48ff75;
 }
 
 input,select,button{
- width:100%;padding:13px;margin:7px 0;
- border-radius:9px;border:1px solid #a020f0;
- background:#26003d;color:white;font-size:15px;
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border-radius:9px;
+ border:1px solid #20e653;
+ background:#092512;
+ color:white;
+ font-size:15px;
+}
+
+input::placeholder{
+ color:#a5d9b1;
 }
 
 button{
- background:linear-gradient(90deg,#6200a8,#a000ff,#6200a8);
- font-weight:bold;cursor:pointer;
- box-shadow:0 0 10px #7800c8;
+ background:linear-gradient(
+  90deg,#087a26,#19e653,#087a26
+ );
+ color:#001b08;
+ cursor:pointer;
+ box-shadow:0 0 12px #00b832;
  transition:.2s;
 }
 
-button:active{transform:scale(.97)}
+button:active{
+ transform:scale(.97);
+}
 
 button.secundario{
- background:#32004d;
- border:1px solid #bd45ff;
+ background:#0b2913;
+ color:#65ff89;
+ border:1px solid #32e65d;
 }
 
 .item{
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;
- padding:11px;margin:7px 0;
- background:#32004d;border-radius:8px;
- text-align:left;border:1px solid #8d20c9;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:11px;
+ margin:7px 0;
+ background:rgba(3,35,12,.96);
+ border-radius:8px;
+ text-align:left;
+ border:1px solid #19c948;
 }
 
 .item button{
- width:auto;margin:0;padding:8px;
+ width:auto;
+ min-width:75px;
+ margin:0;
+ padding:8px;
  font-size:12px;
 }
 
 .valor{
- color:#e0a0ff;font-size:23px;
- font-weight:bold;text-shadow:0 0 8px #a000ff;
+ color:#55ff80;
+ font-size:23px;
+ text-shadow:0 0 9px #00d83d;
 }
 
-.pequeno{font-size:12px;color:#c8a3dc}
+.pequeno{
+ font-size:12px;
+ color:#b4e9c0;
+}
 
 .linha{
- border:0;border-top:1px solid #9b30d0;
+ border:0;
+ border-top:1px solid #19c948;
  margin:18px 0;
 }
 
-.escondido{display:none!important}
+.escondido{
+ display:none!important;
+}
 
 .config{
- background:#200032;border:1px solid #a020f0;
- padding:12px;border-radius:10px;margin-top:12px;
+ background:#092512;
+ border:1px solid #19c948;
+ padding:12px;
+ border-radius:10px;
+ margin-top:12px;
 }
 
 label{
- display:block;text-align:left;
- margin-top:12px;color:#d580ff;
- font-weight:bold;
+ display:block;
+ text-align:left;
+ margin-top:12px;
+ color:#55ff80;
 }
 
 .bloco{
- background:#210033;border:1px solid #8d20c9;
- padding:13px;border-radius:12px;margin-top:15px;
-}
-
-.mini{
- font-size:12px;padding:8px;
+ background:rgba(3,30,10,.96);
+ border:1px solid #19c948;
+ padding:13px;
+ border-radius:12px;
+ margin-top:15px;
 }
 
 .animacao{
@@ -106,51 +170,71 @@ label{
 }
 
 @keyframes aparecer{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.status{
- color:#dca5ff;font-size:12px;
- margin:8px;
+ from{
+  opacity:0;
+  transform:translateY(12px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
 }
 
 .favorito{
- color:#ffdc65;
+ color:#b4ff50;
 }
 
+.logo{
+ font-size:48px;
+ color:#55ff80;
+ text-shadow:0 0 15px #00d83d;
+}
+
+.status{
+ color:#8bffa5;
+ font-size:12px;
+ margin:8px;
+}
+
+.destaque{
+ color:#55ff80;
+ text-shadow:0 0 8px #00d83d;
+}
+
+@media(max-width:400px){
+ .container{
+  padding:14px;
+ }
+ .item{
+  gap:5px;
+ }
+ .valor{
+  font-size:20px;
+ }
+}
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
+<div class="container" id="principal">
 
-<div class="container" id="login">
- <h1>🐯 FÚRIAS SENSI</h1>
- <div class="fluxo">FLUXO</div>
- <p>FÚRIAS SENSI 007</p>
+ <button onclick="abrirApoio()">
+  ⚙️ CONFIGURAÇÕES / APOIO
+ </button>
 
- <input type="password" id="senha"
- placeholder="Digite sua senha">
+ <div class="logo">🐯</div>
 
- <button onclick="entrar()">ENTRAR</button>
- <p id="erro" style="color:#ff55ff"></p>
-</div>
+ <h1>FÚRIAS SENSI 007</h1>
 
-<!-- GERADOR -->
-
-<div class="container escondido" id="principal">
-
- <button onclick="abrirApoio()">⚙️ CONFIGURAÇÕES / APOIO</button>
-
- <h1>🐯 FÚRIAS SENSI</h1>
- <div class="fluxo">FLUXO</div>
- <p class="pequeno">GERADOR INTELIGENTE 007</p>
+ <p class="pequeno">
+  GERADOR DE SENSIBILIDADE ORIGINAL
+ </p>
 
  <hr class="linha">
 
  <label>📱 MARCA DO CELULAR</label>
+
  <select id="marca">
   <option>Samsung</option>
   <option>Motorola</option>
@@ -172,9 +256,15 @@ label{
  </select>
 
  <label>📲 MODELO DO CELULAR</label>
- <input id="modelo" placeholder="Ex: POCO X6 Pro">
+
+ <input
+  id="modelo"
+  placeholder="Ex: POCO X6 Pro"
+  maxlength="60"
+ >
 
  <label>⚡ TAXA DE ATUALIZAÇÃO</label>
+
  <select id="hz">
   <option value="60">60 Hz</option>
   <option value="90">90 Hz</option>
@@ -182,42 +272,8 @@ label{
   <option value="144">144 Hz</option>
  </select>
 
- <label>🎮 JOGADOR</label>
- <select id="jogador">
-  <option>Minha própria sensi</option>
-  <option>Nobru</option>
-  <option>Cerol</option>
-  <option>Bak</option>
-  <option>Two9</option>
-  <option>El Gato</option>
-  <option>Thurzin</option>
-  <option>Level Up</option>
-  <option>Pires</option>
-  <option>Japa</option>
-  <option>PHZIN7</option>
-  <option>LDZIN</option>
-  <option>BLACK</option>
-  <option>CHATACO</option>
-  <option>MANOMAX</option>
-  <option>DEUSA</option>
-  <option>Babi</option>
-  <option>Buxexa</option>
-  <option>GS</option>
-  <option>Freitas</option>
-  <option>Kroonos</option>
-  <option>Piuzinho</option>
-  <option>Crusher Fooxi</option>
-  <option>Voltan</option>
-  <option>JapaBKR</option>
-  <option>Syaz</option>
-  <option>B4 Yago</option>
-  <option>Belgas TV</option>
-  <option>Ingredy Barbi</option>
-  <option>Mob</option>
-  <option>Gorila</option>
- </select>
-
  <label>🔥 TIPO DE SENSIBILIDADE</label>
+
  <select id="perfil">
   <option value="capa">CAPA RÁPIDO</option>
   <option value="equilibrada">ALTA EQUILIBRADA</option>
@@ -225,481 +281,585 @@ label{
   <option value="precisao">ALTA PRECISÃO</option>
  </select>
 
- <button onclick="gerar()">⚡ GERAR MELHOR SENSI</button>
- <button class="secundario" onclick="gerar()">🔄 GERAR OUTRA SENSI</button>
+ <button onclick="gerar()">
+  ⚡ GERAR MELHOR SENSI
+ </button>
+
+ <button class="secundario" onclick="gerar()">
+  🔄 GERAR OUTRA SENSI
+ </button>
 
  <div id="resultado" class="bloco escondido">
-  <h2>🔥 SUA SENSIBILIDADE</h2>
+
+  <h2>🐯 SUA SENSIBILIDADE</h2>
+
   <div id="resumo" class="pequeno"></div>
+
   <div id="valores"></div>
 
-  <button onclick="copiar()">📋 COPIAR TODA SENSI</button>
-  <button class="secundario" onclick="favoritar()">⭐ FAVORITAR SENSI</button>
- </div>
-
- <!-- COMPARAÇÃO -->
-
- <div class="bloco">
-  <h3>⚔️ COMPARAR SENSIBILIDADES</h3>
-  <p class="pequeno">Compare as duas últimas gerações.</p>
-  <button onclick="comparar()">COMPARAR AS DUAS ÚLTIMAS</button>
-  <div id="comparacao"></div>
- </div>
-
- <!-- HISTÓRICO -->
-
- <div class="bloco">
-  <h3>📜 HISTÓRICO</h3>
-  <div id="historico">Nenhuma sensibilidade gerada.</div>
-  <button class="secundario" onclick="limparHistorico()">
-   🗑️ LIMPAR HISTÓRICO
+  <button onclick="copiar()">
+   📋 COPIAR TODA SENSI
   </button>
- </div>
 
- <!-- FAVORITOS -->
+  <button class="secundario" onclick="favoritar()">
+   ⭐ FAVORITAR SENSI
+  </button>
+
+ </div>
 
  <div class="bloco">
+
   <h3>⭐ MINHAS FAVORITAS</h3>
-  <div id="favoritos">Nenhuma favorita salva.</div>
+
+  <div id="favoritos">
+   Nenhuma favorita salva.
+  </div>
+
  </div>
 
- <p class="pequeno">FÚRIAS SENSI 007 • FLUXO</p>
- <div class="fluxo">FLUXO</div>
+ <p class="pequeno">
+  FÚRIAS SENSI 007 • IDENTIDADE PRÓPRIA
+ </p>
+
 </div>
 
-<!-- APOIO -->
+<!-- CONFIGURAÇÕES E APOIO -->
 
 <div class="container escondido" id="apoio">
- <h1>⚙️ CONFIGURAÇÕES</h1>
- <div class="fluxo">FLUXO</div>
+
+ <div class="logo">🐯</div>
+
+ <h1>CONFIGURAÇÕES</h1>
+
+ <hr class="linha">
 
  <h2>APOIE O PROJETO</h2>
- <p>Chave PIX:</p>
+
+ <p>CHAVE PIX:</p>
+
  <h2 id="pix">21959139562</h2>
 
- <button onclick="copiarPix()">📋 COPIAR PIX</button>
- <button onclick="voltar()">⬅ VOLTAR</button>
+ <button onclick="copiarPix()">
+  📋 COPIAR PIX
+ </button>
+
+ <button class="secundario" onclick="voltar()">
+  ⬅ VOLTAR AO GERADOR
+ </button>
+
 </div>
 
 <script>
 
-const senhaCorreta="LR007";
-
 const nomes=[
- "Geral","Ponto Vermelho","Mira 2x",
- "Mira 4x","Mira AWM","Olhadinha"
+ "Geral",
+ "Ponto Vermelho",
+ "Mira 2x",
+ "Mira 4x",
+ "Mira AWM",
+ "Olhadinha"
 ];
 
 const perfis={
+
  capa:[194,188,179,163,88,183],
+
  equilibrada:[186,179,166,151,79,164],
+
  agressiva:[198,193,184,169,94,190],
+
  precisao:[178,169,157,143,72,151]
+
 };
 
 let ultimaSensi=[];
-let historico=[];
 let favoritas=[];
 
-const chaveHistorico="furias_historico_007";
 const chaveFavoritas="furias_favoritas_007";
 
 try{
- historico=JSON.parse(localStorage.getItem(chaveHistorico))||[];
- favoritas=JSON.parse(localStorage.getItem(chaveFavoritas))||[];
-}catch(e){
- historico=[];
- favoritas=[];
-}
 
-function entrar(){
- if(document.getElementById("senha").value===senhaCorreta){
-  document.getElementById("login").classList.add("escondido");
-  document.getElementById("principal").classList.remove("escondido");
-  atualizarFavoritos();
- }else{
-  document.getElementById("erro").textContent="Senha incorreta!";
+ favoritas=JSON.parse(
+  localStorage.getItem(chaveFavoritas)
+ )||[];
+
+ if(!Array.isArray(favoritas)){
+  favoritas=[];
  }
+
+}catch(e){
+
+ favoritas=[];
+
 }
 
 function abrirApoio(){
- document.getElementById("principal").classList.add("escondido");
- document.getElementById("apoio").classList.remove("escondido");
+
+ document.getElementById("principal")
+  .classList.add("escondido");
+
+ document.getElementById("apoio")
+  .classList.remove("escondido");
+
 }
 
 function voltar(){
- document.getElementById("apoio").classList.add("escondido");
- document.getElementById("principal").classList.remove("escondido");
+
+ document.getElementById("apoio")
+  .classList.add("escondido");
+
+ document.getElementById("principal")
+  .classList.remove("escondido");
+
 }
 
-function limitar(v){
- return Math.max(0,Math.min(200,Math.round(v)));
+function limitar(valor){
+
+ return Math.max(0,Math.min(200,Math.round(valor)));
+
 }
 
 function aleatorio(min,max){
- return Math.floor(Math.random()*(max-min+1))+min;
-}
 
-// CLASSIFICAÇÃO DO APARELHO
+ return Math.floor(Math.random()*(max-min+1))+min;
+
+}
 
 function classeCelular(){
- const modelo=document.getElementById("modelo").value.toLowerCase();
 
- if(/ultra|pro\+|pro max|gt|gaming|rog|red magic/.test(modelo))
-  return "potente";
+ const modelo=document.getElementById("modelo")
+  .value.toLowerCase();
 
- if(/lite|core|go|a0[1-5]\b|c[0-9]{2}|note [0-9]{1,2}$/.test(modelo))
-  return "basico";
+ const potente=
+  /ultra|pro\+|pro max|gt|gaming|rog|red magic|x6 pro|f6|f7|iphone 1[3-9]|s2[3-9]/.test(modelo);
+
+ const basico=
+  /lite|core|go|a0[1-5]\b|c[0-9]{2}|note [0-9]{1,2}$/.test(modelo);
+
+ if(potente)return "potente";
+
+ if(basico)return "basico";
 
  return "intermediario";
+
 }
 
-// AJUSTES DO DISPOSITIVO
-
 function ajusteDispositivo(){
+
  const marca=document.getElementById("marca").value;
- const modelo=document.getElementById("modelo").value.toLowerCase();
+
  const hz=Number(document.getElementById("hz").value);
+
+ const classe=classeCelular();
 
  let ajuste=0;
 
  if(marca==="iPhone")ajuste-=1;
+
  if(marca==="POCO"||marca==="Xiaomi")ajuste+=1;
 
- const classe=classeCelular();
-
  if(classe==="potente")ajuste+=1;
+
  if(classe==="basico")ajuste-=2;
 
  if(hz===60)ajuste-=2;
+
  if(hz===90)ajuste-=1;
+
  if(hz===144)ajuste+=1;
 
  return ajuste;
+
 }
 
-// GERAÇÃO INTELIGENTE
+function ajustePorMira(indice){
+
+ const hz=Number(document.getElementById("hz").value);
+
+ const classe=classeCelular();
+
+ const ajustesHz={
+  60:[-2,-2,-1,-1,0,-2],
+  90:[-1,-1,0,0,0,-1],
+  120:[0,0,0,0,0,0],
+  144:[1,1,1,1,0,1]
+ };
+
+ let ajuste=ajustesHz[hz][indice];
+
+ if(classe==="potente")ajuste+=1;
+
+ if(classe==="basico")ajuste-=1;
+
+ return ajuste;
+
+}
 
 function gerarUma(base,ajuste){
+
  return base.map((valor,i)=>{
-  let variacao=aleatorio(-3,3);
 
-  if(i===0)variacao=aleatorio(-3,3);
-  if(i===1)variacao=aleatorio(-4,4);
-  if(i===2||i===3)variacao=aleatorio(-4,4);
-  if(i===4)variacao=aleatorio(-2,2);
-  if(i===5)variacao=aleatorio(-4,4);
+  const variacoes=[3,4,4,4,2,4];
 
-  return limitar(valor+ajuste+variacao);
+  const variacao=aleatorio(-variacoes[i],variacoes[i]);
+
+  const ajusteIndividual=ajustePorMira(i);
+
+  return limitar(
+   valor+ajuste+ajusteIndividual+variacao
+  );
+
  });
-}
 
-function repetida(nova){
- return historico.some(item=>
-  item.valores.every((valor,i)=>valor===nova[i])
- );
 }
 
 function gerar(){
+
+ const modelo=document.getElementById("modelo")
+  .value.trim();
+
+ if(!modelo){
+
+  alert("Digite o modelo do seu celular primeiro!");
+
+  document.getElementById("modelo").focus();
+
+  return;
+
+ }
+
  const perfil=document.getElementById("perfil").value;
+
  const base=perfis[perfil];
 
  const ajuste=ajusteDispositivo();
 
- let nova;
+ let nova=[];
  let tentativas=0;
 
  do{
+
   nova=gerarUma(base,ajuste);
+
   tentativas++;
- }while(repetida(nova)&&tentativas<100);
+
+ }while(
+
+  ultimaSensi.length&&
+
+  nova.every((valor,i)=>valor===ultimaSensi[i])&&
+
+  tentativas<100
+
+ );
 
  ultimaSensi=nova;
 
- const registro={
-  valores:[...nova],
-  perfil:document.getElementById("perfil").selectedOptions[0].text,
-  celular:document.getElementById("marca").value+" "+
-   document.getElementById("modelo").value,
-  jogador:document.getElementById("jogador").value,
-  data:new Date().toLocaleString("pt-BR"),
-  hz:document.getElementById("hz").value
- };
-
- salvarHistorico(registro);
  mostrarResultado(nova);
+
 }
 
 function mostrarResultado(valores){
+
  const area=document.getElementById("valores");
+
  area.innerHTML="";
 
  nomes.forEach((nome,i)=>{
+
   const div=document.createElement("div");
+
   div.className="item";
 
   const titulo=document.createElement("span");
+
   titulo.textContent=nome;
 
   const valor=document.createElement("span");
+
   valor.className="valor";
+
   valor.textContent=valores[i];
 
   const botao=document.createElement("button");
+
   botao.textContent="COPIAR";
-  botao.onclick=()=>copiarTexto(
-   nome+": "+valores[i],
-   nome+" copiada!"
-  );
+
+  botao.onclick=()=>{
+
+   copiarTexto(nome+": "+valores[i],nome+" copiada!");
+
+  };
 
   div.append(titulo,valor,botao);
+
   area.appendChild(div);
+
  });
 
  document.getElementById("resumo").textContent=
-  document.getElementById("marca").value+" "+
+  document.getElementById("marca").value+
+  " "+
   document.getElementById("modelo").value+
-  " • "+document.getElementById("hz").value+" Hz";
+  " • "+
+  document.getElementById("hz").value+
+  " Hz";
 
- document.getElementById("resultado").classList.remove("escondido");
- document.getElementById("resultado").classList.add("animacao");
+ const resultado=document.getElementById("resultado");
 
- document.getElementById("resultado").scrollIntoView({
-  behavior:"smooth",block:"center"
+ resultado.classList.remove("escondido");
+
+ resultado.classList.remove("animacao");
+
+ void resultado.offsetWidth;
+
+ resultado.classList.add("animacao");
+
+ resultado.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
  });
+
 }
 
 function montarTexto(valores=ultimaSensi){
- return "🐯 FÚRIAS SENSI FLUXO 007\n"+
- "Celular: "+document.getElementById("marca").value+" "+
- document.getElementById("modelo").value+"\n"+
- "Jogador: "+document.getElementById("jogador").value+"\n"+
- "Perfil: "+document.getElementById("perfil").selectedOptions[0].text+
- "\nTaxa: "+document.getElementById("hz").value+" Hz\n\n"+
+
+ return "🐯 FÚRIAS SENSI 007\n"+
+ "Celular: "+
+ document.getElementById("marca").value+
+ " "+
+ document.getElementById("modelo").value+
+ "\nPerfil: "+
+ document.getElementById("perfil").selectedOptions[0].text+
+ "\nTaxa: "+
+ document.getElementById("hz").value+
+ " Hz\n\n"+
  nomes.map((nome,i)=>nome+": "+valores[i]).join("\n");
+
 }
 
 function copiar(){
+
  if(!ultimaSensi.length)return;
+
  copiarTexto(montarTexto(),"Sensi copiada!");
+
 }
 
-// COPIAR
-
 function copiarPix(){
- copiarTexto(document.getElementById("pix").textContent,"PIX copiado!");
+
+ copiarTexto(
+  document.getElementById("pix").textContent,
+  "PIX copiado!"
+ );
+
 }
 
 function copiarTexto(texto,mensagem){
+
  if(navigator.clipboard&&window.isSecureContext){
+
   navigator.clipboard.writeText(texto)
+
    .then(()=>alert(mensagem))
-   .catch(()=>copiaAlternativa(texto,mensagem));
+
+   .catch(()=>{
+    copiaAlternativa(texto,mensagem);
+   });
+
  }else{
+
   copiaAlternativa(texto,mensagem);
+
  }
+
 }
 
 function copiaAlternativa(texto,mensagem){
+
  const campo=document.createElement("textarea");
+
  campo.value=texto;
+
  document.body.appendChild(campo);
+
  campo.select();
 
  try{
+
   document.execCommand("copy");
+
   alert(mensagem);
+
  }catch(e){
+
   alert("Não foi possível copiar.");
+
  }
 
  campo.remove();
+
 }
-
-// HISTÓRICO
-
-function salvarHistorico(registro){
- historico.unshift(registro);
- historico=historico.slice(0,10);
-
- localStorage.setItem(chaveHistorico,JSON.stringify(historico));
- atualizarHistorico();
-}
-
-function atualizarHistorico(){
- const area=document.getElementById("historico");
- area.innerHTML="";
-
- if(!historico.length){
-  area.textContent="Nenhuma sensibilidade gerada.";
-  return;
- }
-
- historico.forEach((item,i)=>{
-  const div=document.createElement("div");
-  div.className="config";
-
-  const titulo=document.createElement("b");
-  titulo.textContent="GERAÇÃO "+(i+1);
-  div.appendChild(titulo);
-
-  const data=document.createElement("p");
-  data.className="pequeno";
-  data.textContent=item.data+" • "+item.perfil;
-  div.appendChild(data);
-
-  item.valores.forEach((v,j)=>{
-   const linha=document.createElement("p");
-   linha.textContent=nomes[j]+": "+v;
-   div.appendChild(linha);
-  });
-
-  const botao=document.createElement("button");
-  botao.className="mini";
-  botao.textContent="COPIAR ESTA SENSI";
-  botao.onclick=()=>copiarTexto(
-   montarTexto(item.valores),
-   "Sensi do histórico copiada!"
-  );
-
-  div.appendChild(botao);
-  area.appendChild(div);
- });
-}
-
-function limparHistorico(){
- if(!confirm("Deseja apagar todo o histórico?"))return;
-
- historico=[];
- localStorage.removeItem(chaveHistorico);
- atualizarHistorico();
- document.getElementById("comparacao").innerHTML="";
-}
-
-// FAVORITAR
 
 function favoritar(){
- if(!ultimaSensi.length)return;
+
+ if(!ultimaSensi.length){
+
+  alert("Gere uma sensi primeiro!");
+
+  return;
+
+ }
 
  if(favoritas.some(f=>
   f.valores.every((v,i)=>v===ultimaSensi[i])
  )){
-  alert("Essa sensi já está nos favoritos!");
+
+  alert("Essa sensi já está nas favoritas!");
+
   return;
+
  }
 
  favoritas.unshift({
+
   valores:[...ultimaSensi],
-  perfil:document.getElementById("perfil").selectedOptions[0].text,
+
+  perfil:document.getElementById("perfil")
+   .selectedOptions[0].text,
+
+  celular:document.getElementById("marca").value+
+   " "+
+   document.getElementById("modelo").value,
+
+  hz:document.getElementById("hz").value,
+
   data:new Date().toLocaleString("pt-BR")
+
  });
 
  favoritas=favoritas.slice(0,20);
 
- localStorage.setItem(chaveFavoritas,JSON.stringify(favoritas));
+ salvarFavoritas();
+
  atualizarFavoritos();
- alert("Sensi favoritada!");
+
+ alert("Sensi salva nas favoritas!");
+
+}
+
+function salvarFavoritas(){
+
+ try{
+
+  localStorage.setItem(
+   chaveFavoritas,
+   JSON.stringify(favoritas)
+  );
+
+ }catch(e){
+
+  alert("Não foi possível salvar as favoritas neste navegador.");
+
+ }
+
 }
 
 function atualizarFavoritos(){
+
  const area=document.getElementById("favoritos");
+
  area.innerHTML="";
 
  if(!favoritas.length){
+
   area.textContent="Nenhuma favorita salva.";
+
   return;
+
  }
 
  favoritas.forEach((item,i)=>{
+
   const div=document.createElement("div");
+
   div.className="config";
 
   const titulo=document.createElement("b");
+
   titulo.className="favorito";
+
   titulo.textContent="⭐ FAVORITA "+(i+1);
-  div.appendChild(titulo);
+
+  const info=document.createElement("p");
+
+  info.className="pequeno";
+
+  info.textContent=item.celular+" • "+item.hz+" Hz";
 
   const perfil=document.createElement("p");
-  perfil.textContent=item.perfil+" • "+item.data;
-  div.appendChild(perfil);
+
+  perfil.textContent=item.perfil;
+
+  div.append(titulo,info,perfil);
 
   item.valores.forEach((v,j)=>{
+
    const linha=document.createElement("p");
+
    linha.textContent=nomes[j]+": "+v;
+
    div.appendChild(linha);
+
   });
 
   const copiarBotao=document.createElement("button");
-  copiarBotao.textContent="COPIAR";
-  copiarBotao.onclick=()=>copiarTexto(
-   montarTexto(item.valores),"Favorita copiada!"
-  );
+
+  copiarBotao.textContent="COPIAR SENSI";
+
+  copiarBotao.onclick=()=>{
+
+   const texto=
+    "🐯 FÚRIAS SENSI 007\n"+
+    "Celular: "+item.celular+"\n"+
+    "Perfil: "+item.perfil+"\n"+
+    "Taxa: "+item.hz+" Hz\n\n"+
+    nomes.map((nome,j)=>nome+": "+item.valores[j]).join("\n");
+
+   copiarTexto(texto,"Favorita copiada!");
+
+  };
 
   const excluir=document.createElement("button");
+
   excluir.className="secundario";
+
   excluir.textContent="REMOVER";
+
   excluir.onclick=()=>{
+
    favoritas.splice(i,1);
-   localStorage.setItem(chaveFavoritas,JSON.stringify(favoritas));
+
+   salvarFavoritas();
+
    atualizarFavoritos();
+
   };
 
   div.append(copiarBotao,excluir);
+
   area.appendChild(div);
- });
-}
 
-// COMPARAR DUAS GERAÇÕES
-
-function comparar(){
- const area=document.getElementById("comparacao");
- area.innerHTML="";
-
- if(historico.length<2){
-  area.textContent="Gere pelo menos duas sensibilidades.";
-  return;
- }
-
- const primeira=historico[1];
- const segunda=historico[0];
-
- const titulo=document.createElement("h3");
- titulo.textContent="ÚLTIMA GERAÇÃO × ANTERIOR";
- area.appendChild(titulo);
-
- nomes.forEach((nome,i)=>{
-  const div=document.createElement("div");
-  div.className="item";
-
-  const texto=document.createElement("span");
-  texto.textContent=nome;
-
-  const valores=document.createElement("span");
-  const diferenca=segunda.valores[i]-primeira.valores[i];
-
-  valores.textContent=
-   primeira.valores[i]+" → "+segunda.valores[i]+
-   " ("+(diferenca>0?"+":"")+diferenca+")";
-
-  div.append(texto,valores);
-  area.appendChild(div);
  });
 
- const explicacao=document.createElement("p");
- explicacao.className="pequeno";
- explicacao.textContent=
-  "A comparação mostra a diferença numérica entre as gerações.";
- area.appendChild(explicacao);
 }
 
-// INICIALIZAÇÃO
+atualizarFavoritos();
 
-atualizarHistorico();
 </script>
 
 </body>
 </html>
-
 
 
 
