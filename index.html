@@ -4,57 +4,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061b0b">
+<meta name="theme-color" content="transparent">
 <title>FÚRIAS SENSI 007</title>
 
 <style>
-*{box-sizing:border-box;font-weight:900}
+*{
+ box-sizing:border-box;
+ font-weight:900;
+}
+
+html,body{
+ margin:0;
+ padding:15px;
+ min-height:100%;
+ color:white;
+ font-family:Arial,sans-serif;
+ background:transparent !important;
+}
+
 body{
- margin:0;padding:15px;color:white;font-family:Arial,sans-serif;
- background:repeating-linear-gradient(90deg,#030904 0 55px,#092010 55px 110px);
+ position:relative;
+ isolation:isolate;
+ min-height:100vh;
 }
-.container{
- max-width:520px;margin:auto;padding:20px;
- background:#061008;border:2px solid #21e65b;
- border-radius:18px;box-shadow:0 0 18px #16c94b;
+
+/* FOTO DE FUNDO */
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background-image:url("fundo-furias.jpg");
+ background-position:center center;
+ background-repeat:no-repeat;
+ background-size:100% 100%;
+ pointer-events:none;
 }
-h1{text-align:center;color:#35ff70;text-shadow:0 0 12px #20d957}
-.logo{text-align:center;font-size:75px}
-.sub{text-align:center;color:#b7ffc9;margin-bottom:18px}
-label{display:block;margin:14px 0 7px;color:#55ff85}
-select,input{
- width:100%;padding:13px;border-radius:10px;
- border:2px solid #24c957;background:#101b13;color:white;
- font-size:15px;outline:none;
-}
-button{
- width:100%;padding:13px;margin-top:12px;
- border:0;border-radius:10px;background:#20d957;
- color:#001b08;font-size:15px;cursor:pointer;
-}
-button.secundario{background:#183c23;color:white;border:1px solid #35ff70}
-.resultado{
- margin-top:18px;padding:15px;background:#0d1b11;
- border:1px solid #27d957;border-radius:12px;
-}
-.valor{
- display:flex;justify-content:space-between;align-items:center;
- gap:8px;padding:9px 0;border-bottom:1px solid #24452d;
-}
-.valor button{width:auto;margin:0;padding:8px 12px;font-size:12px}
-.pequeno{font-size:12px;color:#b8d9c1;text-align:center;margin-top:12px}
-.oculto{display:none}
+
+/* TODOS OS PAINÉIS TRANSPARENTES */
+.container,
+#principal,
+.resultado,
 .favorito{
- padding:12px;margin-top:10px;background:#102016;
- border:1px solid #287b40;border-radius:10px;
+ background:transparent !important;
+ box-shadow:none !important;
 }
-.favorito button{font-size:12px;padding:9px}
-.versao{text-align:center;color:#68ff91;font-size:12px;margin:8px}
-#principal{position:relative;overflow:hidden}
-#principal::before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:url("1797390308365.png") center center / cover no-repeat;
- opacity:.18;pointer-events:none;
+
+.container{
+ max-width:520px;
+ margin:auto;
+ padding:20px;
+ border:2px solid #21e65b;
+ border-radius:18px;
+}
+
+h1{
+ text-align:center;
+ color:#35ff70;
+ text-shadow:0 0 12px #20d957;
+}
+
+.logo{
+ text-align:center;
+ font-size:75px;
+}
+
+.sub{
+ text-align:center;
+ color:#b7ffc9;
+ margin-bottom:18px;
+}
+
+label{
+ display:block;
+ margin:14px 0 7px;
+ color:#55ff85;
+ text-shadow:0 1px 3px #000;
+}
+
+/* CAMPOS TRANSPARENTES */
+select,input{
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ border:2px solid #24c957;
+ background:transparent !important;
+ color:white !important;
+ font-size:15px;
+ outline:none;
+ text-shadow:0 1px 3px #000;
+}
+
+select option{
+ background:#fff;
+ color:#000;
+}
+
+/* BOTÕES TRANSPARENTES */
+button,
+button.secundario{
+ width:100%;
+ padding:13px;
+ margin-top:12px;
+ border:2px solid #35ff70;
+ border-radius:10px;
+ background:transparent !important;
+ color:white !important;
+ font-size:15px;
+ cursor:pointer;
+ text-shadow:0 1px 3px #000;
+ box-shadow:none !important;
+}
+
+button:hover{
+ border-color:#8affaa;
+}
+
+/* RESULTADOS */
+.resultado{
+ margin-top:18px;
+ padding:15px;
+ border:1px solid #27d957;
+ border-radius:12px;
+}
+
+.valor{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:9px 0;
+ border-bottom:1px solid #24452d;
+ background:transparent !important;
+}
+
+.valor button{
+ width:auto;
+ margin:0;
+ padding:8px 12px;
+ font-size:12px;
+}
+
+.pequeno{
+ font-size:12px;
+ color:#fff;
+ text-align:center;
+ margin-top:12px;
+ text-shadow:0 1px 3px #000;
+}
+
+.oculto{
+ display:none !important;
+}
+
+.favorito{
+ padding:12px;
+ margin-top:10px;
+ border:1px solid #287b40;
+ border-radius:10px;
+}
+
+.favorito button{
+ font-size:12px;
+ padding:9px;
+}
+
+.versao{
+ text-align:center;
+ color:#68ff91;
+ font-size:12px;
+ margin:8px;
+ text-shadow:0 1px 3px #000;
+}
+
+#principal{
+ position:relative;
+ overflow:hidden;
 }
 </style>
 </head>
@@ -62,12 +187,17 @@ button.secundario{background:#183c23;color:white;border:1px solid #35ff70}
 <body>
 
 <div class="container" id="principal">
+
  <div class="logo">🐯</div>
+
  <h1>FÚRIAS SENSI 007</h1>
+
  <div class="versao">🔥 VERSÃO OB56</div>
+
  <div class="sub">GERADOR DE SENSIBILIDADE</div>
 
  <section id="telaPrincipal">
+
   <label>📱 MARCA DO CELULAR</label>
   <select id="marca">
    <option>Samsung</option>
@@ -162,6 +292,7 @@ button.secundario{background:#183c23;color:white;border:1px solid #35ff70}
    <h3>⭐ MINHAS FAVORITAS</h3>
    <div id="favoritas"></div>
   </div>
+
  </section>
 
  <section id="telaApoio" class="oculto">
@@ -171,6 +302,7 @@ button.secundario{background:#183c23;color:white;border:1px solid #35ff70}
   <button onclick="copiar('21959139562')">📋 COPIAR PIX</button>
   <button class="secundario" onclick="voltar()">VOLTAR</button>
  </section>
+
 </div>
 
 <script>
@@ -183,8 +315,6 @@ const perfis={
  precisao:[178,169,157,143,72,151]
 };
 
-/* Variações leves de estilo para cada escolha.
-   Não são configurações oficiais dos jogadores. */
 const estilos={
  propria:[0,0,0,0,0,0],
  "NOBRU":[2,2,1,0,0,2],
@@ -223,13 +353,21 @@ const estilos={
 };
 
 let atual=null;
-let favoritas=JSON.parse(localStorage.getItem("furias_favoritas_007")||"[]");
+let favoritas=[];
+
+try{
+ favoritas=JSON.parse(localStorage.getItem("furias_favoritas_007")||"[]");
+ if(!Array.isArray(favoritas)) favoritas=[];
+}catch(e){
+ favoritas=[];
+}
 
 function limitar(n){
  return Math.max(0,Math.min(200,Math.round(n)));
 }
 
 function gerar(){
+
  const marca=document.getElementById("marca").value;
  const modelo=document.getElementById("modelo").value.trim();
  const hz=Number(document.getElementById("hz").value);
@@ -242,6 +380,7 @@ function gerar(){
  }
 
  let ajuste=0;
+
  if(hz===90) ajuste=1;
  if(hz===120) ajuste=2;
  if(hz===144) ajuste=3;
@@ -266,10 +405,12 @@ function gerar(){
 }
 
 function mostrarResultado(){
+
  const valores=document.getElementById("valores");
  valores.innerHTML="";
 
  nomes.forEach((nome,i)=>{
+
   const linha=document.createElement("div");
   linha.className="valor";
 
@@ -283,11 +424,13 @@ function mostrarResultado(){
   linha.appendChild(texto);
   linha.appendChild(botao);
   valores.appendChild(linha);
+
  });
 
  const inspiracao=document.getElementById("inspiracao").value;
  const marca=document.getElementById("marca").value;
  const modelo=document.getElementById("modelo").value;
+
  document.getElementById("resumo").textContent=
   "Celular: "+marca+" "+modelo+
   " • Inspiração: "+(inspiracao==="propria"?"Minha própria sensi":inspiracao)+
@@ -297,36 +440,50 @@ function mostrarResultado(){
 }
 
 function montarTexto(sensi,info){
+
  let texto="🔥 FÚRIAS SENSI 007\n";
  texto+="VERSÃO OB56\n";
  texto+="Celular: "+info.marca+" "+info.modelo+"\n";
  texto+="Inspiração: "+info.inspiracao+"\n\n";
+
  nomes.forEach((nome,i)=>texto+=nome+": "+sensi[i]+"\n");
+
  texto+="\nValores experimentais. Ajuste conforme sua preferência.";
+
  return texto;
 }
 
 function copiarTudo(){
+
  if(!atual)return;
+
  const info={
   marca:document.getElementById("marca").value,
   modelo:document.getElementById("modelo").value,
   inspiracao:document.getElementById("inspiracao").value==="propria"
    ?"Minha própria sensi":document.getElementById("inspiracao").value
  };
+
  copiar(montarTexto(atual,info));
 }
 
 function copiar(texto){
+
  if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(texto).then(()=>alert("Copiado!"))
+
+  navigator.clipboard.writeText(texto)
+  .then(()=>alert("Copiado!"))
   .catch(()=>copiarAlternativo(texto));
+
  }else{
+
   copiarAlternativo(texto);
+
  }
 }
 
 function copiarAlternativo(texto){
+
  const campo=document.createElement("textarea");
  campo.value=texto;
  document.body.appendChild(campo);
@@ -337,9 +494,11 @@ function copiarAlternativo(texto){
 }
 
 function salvarFavorita(){
+
  if(!atual)return;
 
  const inspiracao=document.getElementById("inspiracao").value;
+
  const item={
   valores:[...atual],
   marca:document.getElementById("marca").value,
@@ -348,13 +507,18 @@ function salvarFavorita(){
  };
 
  if(favoritas.length>=20) favoritas.pop();
+
  favoritas.unshift(item);
+
  localStorage.setItem("furias_favoritas_007",JSON.stringify(favoritas));
+
  mostrarFavoritas();
+
  alert("Sensi salva nas favoritas!");
 }
 
 function mostrarFavoritas(){
+
  const area=document.getElementById("favoritas");
  area.innerHTML="";
 
@@ -364,17 +528,20 @@ function mostrarFavoritas(){
  }
 
  favoritas.forEach((item,i)=>{
+
   const caixa=document.createElement("div");
   caixa.className="favorito";
 
   const titulo=document.createElement("div");
   titulo.textContent=item.marca+" "+item.modelo;
+
   const detalhe=document.createElement("p");
   detalhe.className="pequeno";
   detalhe.textContent="Inspiração: "+(item.inspiracao||"Minha própria sensi");
 
   const copiarBtn=document.createElement("button");
   copiarBtn.textContent="📋 COPIAR";
+
   copiarBtn.onclick=()=>copiar(montarTexto(item.valores,{
    marca:item.marca,
    modelo:item.modelo,
@@ -384,6 +551,7 @@ function mostrarFavoritas(){
   const removerBtn=document.createElement("button");
   removerBtn.className="secundario";
   removerBtn.textContent="🗑️ REMOVER";
+
   removerBtn.onclick=()=>{
    favoritas.splice(i,1);
    localStorage.setItem("furias_favoritas_007",JSON.stringify(favoritas));
@@ -395,6 +563,7 @@ function mostrarFavoritas(){
   caixa.appendChild(copiarBtn);
   caixa.appendChild(removerBtn);
   area.appendChild(caixa);
+
  });
 }
 
@@ -410,6 +579,7 @@ function voltar(){
 
 mostrarFavoritas();
 </script>
+
 </body>
 </html>
 
